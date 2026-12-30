@@ -1,0 +1,467 @@
+{
+    "Rigid": {
+        "yogurt": [
+            {
+                "category": "yogurt",
+                "category_idx": 1,
+                "group": null,
+                "xlim": [
+                    -0.4,
+                    0.4
+                ],
+                "ylim": [
+                    -0.2,
+                    0.05
+                ],
+                "zlim": null,
+                "qpos": [
+                    1,
+                    0,
+                    0,
+                    0
+                ],
+                "rotate_deg": 20,
+                "rotate_rand": true,
+                "relative_plane": "Table",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "target",
+                "default_pos": [
+                    0.08230464632093006,
+                    -0.08120556892945222,
+                    0.7975040530995565
+                ],
+                "default_ori": [
+                    0.9910105480822426,
+                    -0.004368868001046962,
+                    0.001343065559836779,
+                    -0.13370565716163452
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "mass": 0.12,
+                    "type": "rigid"
+                },
+                "visual": {}
+            }
+        ],
+        "toy_car": [
+            {
+                "category_idx": 0,
+                "physics": {
+                    "mass": 0.35,
+                    "type": "rigid"
+                },
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "type": "cluttered",
+                "clutter_idx": 0,
+                "yaml_path": "Clutter/clutter.yml",
+                "relative_plane": "Table",
+                "default_pos": [
+                    0.3631333239624237,
+                    0.04740455319973346,
+                    0.7937309890088791
+                ],
+                "default_ori": [
+                    0.9715650136072767,
+                    -0.008913326063359378,
+                    0.009060287264992993,
+                    -0.23643157180769298
+                ]
+            }
+        ],
+        "stapler": [
+            {
+                "category_idx": 0,
+                "physics": {
+                    "mass": 0.12,
+                    "type": "rigid"
+                },
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "type": "cluttered",
+                "clutter_idx": 0,
+                "yaml_path": "Clutter/clutter.yml",
+                "relative_plane": "Table",
+                "default_pos": [
+                    -0.2749506915728989,
+                    -0.005661713191736184,
+                    0.7987996524041738
+                ],
+                "default_ori": [
+                    0.9894714459693464,
+                    0.00032325935967983355,
+                    0.0005527234221375883,
+                    0.14472680336252763
+                ]
+            }
+        ],
+        "game_machine": [
+            {
+                "category_idx": 0,
+                "physics": {
+                    "type": "rigid",
+                    "mass": 0.05
+                },
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "type": "cluttered",
+                "clutter_idx": 0,
+                "yaml_path": "Clutter/clutter.yml",
+                "relative_plane": "Table",
+                "default_pos": [
+                    -0.1183851501491482,
+                    -0.15901024554741416,
+                    0.7689166712439107
+                ],
+                "default_ori": [
+                    0.9677854660898396,
+                    0.0349068498092666,
+                    -0.008815789527057345,
+                    -0.2491888547200298
+                ]
+            }
+        ],
+        "earbuds": [
+            {
+                "category_idx": 0,
+                "physics": {
+                    "type": "rigid",
+                    "mass": 0.05
+                },
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "type": "cluttered",
+                "clutter_idx": 0,
+                "yaml_path": "Clutter/clutter.yml",
+                "relative_plane": "Table",
+                "default_pos": [
+                    0.44353384999989526,
+                    -0.1850879548954912,
+                    0.7759905181449079
+                ],
+                "default_ori": [
+                    0.7983962997724567,
+                    -0.5795429898760167,
+                    -0.09545313294699173,
+                    0.13259702412128394
+                ]
+            }
+        ],
+        "audio": [
+            {
+                "category_idx": 0,
+                "physics": {
+                    "type": "rigid",
+                    "mass": 0.222
+                },
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "type": "cluttered",
+                "clutter_idx": 0,
+                "yaml_path": "Clutter/clutter.yml",
+                "relative_plane": "Table",
+                "default_pos": [
+                    -0.014848852024236896,
+                    0.03260188758450686,
+                    0.7647990833806197
+                ],
+                "default_ori": [
+                    0.9934317268852005,
+                    8.22315156094862e-05,
+                    -0.0010164805636444726,
+                    -0.11442186864026496
+                ]
+            }
+        ],
+        "minecraft_blocks": [
+            {
+                "category_idx": 6,
+                "physics": {
+                    "type": "rigid",
+                    "mass": 0.143
+                },
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "type": "cluttered",
+                "clutter_idx": 0,
+                "yaml_path": "Clutter/clutter.yml",
+                "relative_plane": "Table",
+                "default_pos": [
+                    0.1930641755869001,
+                    -0.012641486258964774,
+                    0.805
+                ],
+                "default_ori": [
+                    0.9930175689519246,
+                    0.0,
+                    0.0,
+                    0.1179665535345072
+                ]
+            }
+        ],
+        "cutter": [
+            {
+                "category_idx": 0,
+                "physics": {
+                    "type": "rigid",
+                    "mass": 0.1
+                },
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "type": "cluttered",
+                "clutter_idx": 0,
+                "yaml_path": "Clutter/clutter.yml",
+                "relative_plane": "Table",
+                "default_pos": [
+                    -0.42213534303404415,
+                    -0.20806136915595075,
+                    0.765
+                ],
+                "default_ori": [
+                    0.9778840263541864,
+                    0.0,
+                    0.0,
+                    -0.209147868746791
+                ]
+            }
+        ],
+        "coin": [
+            {
+                "category_idx": 1,
+                "physics": {
+                    "type": "rigid",
+                    "mass": 0.05
+                },
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "type": "cluttered",
+                "clutter_idx": 0,
+                "yaml_path": "Clutter/clutter.yml",
+                "relative_plane": "Table",
+                "default_pos": [
+                    -0.42931610804459003,
+                    0.009826529551382069,
+                    0.766299999948
+                ],
+                "default_ori": [
+                    0.991143376169188,
+                    8.580100784933692e-05,
+                    -0.00011241968178232081,
+                    -0.132796038630472
+                ]
+            }
+        ],
+        "sound_card": [
+            {
+                "category_idx": 0,
+                "physics": {
+                    "type": "rigid",
+                    "mass": 0.05
+                },
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "type": "cluttered",
+                "clutter_idx": 0,
+                "yaml_path": "Clutter/clutter.yml",
+                "relative_plane": "Table",
+                "default_pos": [
+                    0.16891006118440557,
+                    -0.1873308422534187,
+                    0.765101676207007
+                ],
+                "default_ori": [
+                    0.999179926714708,
+                    -0.004232645243015737,
+                    0.0007310082848941094,
+                    0.04026194718993592
+                ]
+            }
+        ],
+        "pen": [
+            {
+                "category_idx": 1,
+                "physics": {
+                    "type": "rigid",
+                    "mass": 0.05
+                },
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "type": "cluttered",
+                "clutter_idx": 0,
+                "yaml_path": "Clutter/clutter.yml",
+                "relative_plane": "Table",
+                "default_pos": [
+                    -0.15285308791810415,
+                    0.04299967670844578,
+                    0.7776985904885821
+                ],
+                "default_ori": [
+                    0.6482328934338226,
+                    -0.5911605947610071,
+                    -0.38730289994327893,
+                    -0.2834073583514607
+                ]
+            }
+        ]
+    },
+    "Geometry": {
+        "camera_stand": [
+            {
+                "category": "camera_stand",
+                "category_idx": 0,
+                "group": null,
+                "xlim": [
+                    0.0,
+                    0.0
+                ],
+                "ylim": [
+                    -0.47,
+                    -0.47
+                ],
+                "zlim": [
+                    0.715,
+                    0.715
+                ],
+                "qpos": [
+                    0.707,
+                    -0.707,
+                    0.0,
+                    0.0
+                ],
+                "rotate_deg": 0,
+                "rotate_rand": false,
+                "relative_plane": "Ground",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "camera_stand",
+                "default_pos": [
+                    0.0,
+                    -0.47,
+                    0.765
+                ],
+                "default_ori": [
+                    0.707,
+                    -0.707,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "type": "geometry",
+                    "mass": 0.05
+                },
+                "visual": {}
+            }
+        ]
+    },
+    "Room": {
+        "default": "Simple_Room_nolight",
+        "default_pos": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "default_rot": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            0.5,
+            0.5,
+            0.5
+        ]
+    },
+    "Table": {
+        "default": "material_0122",
+        "scale": [
+            1.4,
+            1.1,
+            0.05
+        ],
+        "default_pos": [
+            0.0,
+            -0.05,
+            0.74
+        ],
+        "default_ori": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ]
+    },
+    "Ground": {
+        "geometry": "cube",
+        "thickness": 0.1,
+        "axis": "Z",
+        "default_pos": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "materials": {
+            "type": "mdl",
+            "default": "material_0564",
+            "random": false
+        },
+        "physics_material": {
+            "static_friction": 1.0,
+            "dynamic_friction": 1.0,
+            "restitution": 0.0,
+            "friction_combine_mode": "multiply",
+            "restitution_combine_mode": "multiply",
+            "compliant_contact_stiffness": 0.0,
+            "compliant_contact_damping": 0.0
+        }
+    },
+    "Background": {
+        "intensity": 1000,
+        "category_name": "brown_photostudio_02_4k.hdr"
+    }
+}

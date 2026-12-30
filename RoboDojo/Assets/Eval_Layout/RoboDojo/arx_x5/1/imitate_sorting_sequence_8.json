@@ -1,0 +1,742 @@
+{
+    "Rigid": {
+        "action_camera": [
+            {
+                "category": "action_camera",
+                "category_idx": 1,
+                "group": null,
+                "xlim": [
+                    -0.3,
+                    0.4
+                ],
+                "ylim": [
+                    -0.2,
+                    -0.05
+                ],
+                "zlim": null,
+                "qpos": [
+                    1,
+                    0,
+                    0,
+                    0
+                ],
+                "rotate_deg": 180,
+                "rotate_rand": true,
+                "relative_plane": "Table",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "t0",
+                "default_pos": [
+                    -0.05031323091453095,
+                    -0.11341821426107716,
+                    0.7662885516514121
+                ],
+                "default_ori": [
+                    0.2924033402658539,
+                    -0.002077364365517256,
+                    -0.0054298631234667135,
+                    0.9562774114999918
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "type": "rigid",
+                    "mass": 0.06
+                },
+                "visual": {}
+            },
+            {
+                "category": "action_camera",
+                "category_idx": 1,
+                "group": null,
+                "xlim": [
+                    -0.3,
+                    0.25
+                ],
+                "ylim": [
+                    0.1,
+                    0.3
+                ],
+                "zlim": null,
+                "qpos": [
+                    1,
+                    0,
+                    0,
+                    0
+                ],
+                "rotate_deg": 180,
+                "rotate_rand": true,
+                "relative_plane": "Table",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "aim0",
+                "default_pos": [
+                    0.016000896330770665,
+                    0.21930612382357445,
+                    0.7662885516514121
+                ],
+                "default_ori": [
+                    0.7107038344161276,
+                    -0.0038415680390186053,
+                    0.004363623637333467,
+                    -0.7034673133060035
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "type": "rigid",
+                    "mass": 0.06
+                },
+                "visual": {}
+            }
+        ],
+        "watch": [
+            {
+                "category": "watch",
+                "category_idx": 1,
+                "group": null,
+                "xlim": [
+                    -0.3,
+                    0.4
+                ],
+                "ylim": [
+                    -0.2,
+                    -0.05
+                ],
+                "zlim": null,
+                "qpos": [
+                    1,
+                    0,
+                    0,
+                    0
+                ],
+                "rotate_deg": 180,
+                "rotate_rand": true,
+                "relative_plane": "Table",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "t1",
+                "default_pos": [
+                    -0.148046362274575,
+                    -0.0955249969357981,
+                    0.7785880424927307
+                ],
+                "default_ori": [
+                    0.07652479921736723,
+                    0.6388153729746823,
+                    -0.014883997709916255,
+                    -0.7654001182180015
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "mass": 0.05,
+                    "type": "rigid"
+                },
+                "visual": {}
+            },
+            {
+                "category": "watch",
+                "category_idx": 1,
+                "group": null,
+                "xlim": [
+                    -0.3,
+                    0.25
+                ],
+                "ylim": [
+                    0.1,
+                    0.3
+                ],
+                "zlim": null,
+                "qpos": [
+                    1,
+                    0,
+                    0,
+                    0
+                ],
+                "rotate_deg": 180,
+                "rotate_rand": true,
+                "relative_plane": "Table",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "aim1",
+                "default_pos": [
+                    -0.05430662947396592,
+                    0.12621822699157184,
+                    0.7785880424927307
+                ],
+                "default_ori": [
+                    0.4385950321738808,
+                    0.5656585107526412,
+                    0.2972155166705051,
+                    -0.6319238748581837
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "mass": 0.05,
+                    "type": "rigid"
+                },
+                "visual": {}
+            }
+        ],
+        "garage": [
+            {
+                "category": "garage",
+                "category_idx": 14,
+                "group": null,
+                "xlim": [
+                    -0.3,
+                    0.4
+                ],
+                "ylim": [
+                    -0.2,
+                    -0.05
+                ],
+                "zlim": null,
+                "qpos": [
+                    1,
+                    0,
+                    0,
+                    0
+                ],
+                "rotate_deg": 180,
+                "rotate_rand": true,
+                "relative_plane": "Table",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "t2",
+                "default_pos": [
+                    0.2333276872295599,
+                    -0.058417345730638504,
+                    0.793210592842227
+                ],
+                "default_ori": [
+                    -0.15424759817448097,
+                    0.17739067417926824,
+                    -0.6902459494835608,
+                    0.6843250370936068
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "mass": 0.25,
+                    "type": "rigid"
+                },
+                "visual": {}
+            },
+            {
+                "category": "garage",
+                "category_idx": 14,
+                "group": null,
+                "xlim": [
+                    -0.3,
+                    0.25
+                ],
+                "ylim": [
+                    0.1,
+                    0.3
+                ],
+                "zlim": null,
+                "qpos": [
+                    1,
+                    0,
+                    0,
+                    0
+                ],
+                "rotate_deg": 180,
+                "rotate_rand": true,
+                "relative_plane": "Table",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "aim2",
+                "default_pos": [
+                    0.12337126178234711,
+                    0.23016288388574116,
+                    0.793210592842227
+                ],
+                "default_ori": [
+                    -0.6810388544333837,
+                    0.6966869064472194,
+                    -0.15011421135002845,
+                    0.16816407668651126
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "mass": 0.25,
+                    "type": "rigid"
+                },
+                "visual": {}
+            }
+        ],
+        "toy_car": [
+            {
+                "category": "toy_car",
+                "category_idx": 2,
+                "group": null,
+                "xlim": [
+                    -0.3,
+                    0.4
+                ],
+                "ylim": [
+                    -0.2,
+                    -0.05
+                ],
+                "zlim": null,
+                "qpos": [
+                    1,
+                    0,
+                    0,
+                    0
+                ],
+                "rotate_deg": 180,
+                "rotate_rand": true,
+                "relative_plane": "Table",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "t3",
+                "default_pos": [
+                    0.10251959540307447,
+                    -0.09779493996671947,
+                    0.785292447548888
+                ],
+                "default_ori": [
+                    0.9317597046281442,
+                    -0.009352779220387877,
+                    0.016855445860695244,
+                    0.3625634734732191
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "mass": 0.45,
+                    "type": "rigid"
+                },
+                "visual": {}
+            },
+            {
+                "category": "toy_car",
+                "category_idx": 2,
+                "group": null,
+                "xlim": [
+                    -0.3,
+                    0.25
+                ],
+                "ylim": [
+                    0.1,
+                    0.3
+                ],
+                "zlim": null,
+                "qpos": [
+                    1,
+                    0,
+                    0,
+                    0
+                ],
+                "rotate_deg": 180,
+                "rotate_rand": true,
+                "relative_plane": "Table",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "aim3",
+                "default_pos": [
+                    -0.2164022854005387,
+                    0.19328288741654362,
+                    0.785292447548888
+                ],
+                "default_ori": [
+                    0.8176570150076007,
+                    -0.013121169218513935,
+                    0.014121453630815423,
+                    0.5753828510431575
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "mass": 0.45,
+                    "type": "rigid"
+                },
+                "visual": {}
+            }
+        ],
+        "phone": [
+            {
+                "category": "phone",
+                "category_idx": 0,
+                "group": null,
+                "xlim": [
+                    -0.3,
+                    0.4
+                ],
+                "ylim": [
+                    -0.2,
+                    -0.05
+                ],
+                "zlim": null,
+                "qpos": [
+                    1,
+                    0,
+                    0,
+                    0
+                ],
+                "rotate_deg": 180,
+                "rotate_rand": true,
+                "relative_plane": "Table",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "t4",
+                "default_pos": [
+                    -0.2361361883552299,
+                    -0.2514940167940036,
+                    0.7744733840455761
+                ],
+                "default_ori": [
+                    -0.7056052577810767,
+                    0.7065255750135436,
+                    0.03818335699881848,
+                    -0.038533923908456676
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "type": "rigid",
+                    "mass": 0.0991
+                },
+                "visual": {}
+            },
+            {
+                "category": "phone",
+                "category_idx": 0,
+                "group": null,
+                "xlim": [
+                    -0.3,
+                    0.25
+                ],
+                "ylim": [
+                    0.1,
+                    0.3
+                ],
+                "zlim": null,
+                "qpos": [
+                    1,
+                    0,
+                    0,
+                    0
+                ],
+                "rotate_deg": 180,
+                "rotate_rand": true,
+                "relative_plane": "Table",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "aim4",
+                "default_pos": [
+                    0.06435096963603917,
+                    0.1144266076992072,
+                    0.7744733840455761
+                ],
+                "default_ori": [
+                    -0.027816716193809904,
+                    0.02745221708527181,
+                    -0.7070238558047535,
+                    0.7061089670867206
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "type": "rigid",
+                    "mass": 0.0991
+                },
+                "visual": {}
+            }
+        ]
+    },
+    "Geometry": {
+        "basket": [
+            {
+                "category": "basket",
+                "category_idx": 5,
+                "group": null,
+                "xlim": [
+                    -0.4,
+                    -0.4
+                ],
+                "ylim": [
+                    -0.15,
+                    -0.15
+                ],
+                "zlim": [
+                    0.04,
+                    0.04
+                ],
+                "qpos": [
+                    0.707,
+                    0,
+                    0,
+                    0.707
+                ],
+                "rotate_deg": 0,
+                "rotate_rand": false,
+                "relative_plane": "Table",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "basket0",
+                "default_pos": [
+                    -0.4,
+                    -0.15,
+                    0.805
+                ],
+                "default_ori": [
+                    0.707,
+                    0.0,
+                    0.0,
+                    0.707
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "mass": 0.5,
+                    "size": [
+                        0.3023999948523264,
+                        0.20159999160116404,
+                        0.077
+                    ],
+                    "type": "geometry"
+                },
+                "visual": {}
+            },
+            {
+                "category": "basket",
+                "category_idx": 5,
+                "group": null,
+                "xlim": [
+                    0.35,
+                    0.35
+                ],
+                "ylim": [
+                    0.25,
+                    0.25
+                ],
+                "zlim": [
+                    0.04,
+                    0.04
+                ],
+                "qpos": [
+                    0.707,
+                    0,
+                    0,
+                    0.707
+                ],
+                "rotate_deg": 0,
+                "rotate_rand": false,
+                "relative_plane": "Table",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "basket1",
+                "default_pos": [
+                    0.35,
+                    0.25,
+                    0.805
+                ],
+                "default_ori": [
+                    0.707,
+                    0.0,
+                    0.0,
+                    0.707
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "mass": 0.5,
+                    "size": [
+                        0.3023999948523264,
+                        0.20159999160116404,
+                        0.077
+                    ],
+                    "type": "geometry"
+                },
+                "visual": {}
+            }
+        ],
+        "camera_stand": [
+            {
+                "category": "camera_stand",
+                "category_idx": 0,
+                "group": null,
+                "xlim": [
+                    0.0,
+                    0.0
+                ],
+                "ylim": [
+                    -0.47,
+                    -0.47
+                ],
+                "zlim": [
+                    0.715,
+                    0.715
+                ],
+                "qpos": [
+                    0.707,
+                    -0.707,
+                    0.0,
+                    0.0
+                ],
+                "rotate_deg": 0,
+                "rotate_rand": false,
+                "relative_plane": "Ground",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "camera_stand",
+                "default_pos": [
+                    0.0,
+                    -0.47,
+                    0.765
+                ],
+                "default_ori": [
+                    0.707,
+                    -0.707,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "type": "geometry",
+                    "mass": 0.05
+                },
+                "visual": {}
+            }
+        ]
+    },
+    "Room": {
+        "default": "Simple_Room_nolight",
+        "default_pos": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "default_rot": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            0.5,
+            0.5,
+            0.5
+        ]
+    },
+    "Table": {
+        "default": "material_0122",
+        "scale": [
+            1.4,
+            1.1,
+            0.05
+        ],
+        "default_pos": [
+            0.0,
+            -0.05,
+            0.74
+        ],
+        "default_ori": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ]
+    },
+    "Ground": {
+        "geometry": "cube",
+        "thickness": 0.1,
+        "axis": "Z",
+        "default_pos": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "materials": {
+            "type": "mdl",
+            "default": "material_0564",
+            "random": false
+        },
+        "physics_material": {
+            "static_friction": 1.0,
+            "dynamic_friction": 1.0,
+            "restitution": 0.0,
+            "friction_combine_mode": "multiply",
+            "restitution_combine_mode": "multiply",
+            "compliant_contact_stiffness": 0.0,
+            "compliant_contact_damping": 0.0
+        }
+    },
+    "Background": {
+        "intensity": 1000,
+        "category_name": "brown_photostudio_02_4k.hdr"
+    }
+}

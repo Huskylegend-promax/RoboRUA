@@ -1,0 +1,480 @@
+{
+    "Rigid": {
+        "basket_grasp": [
+            {
+                "category": "basket_grasp",
+                "category_idx": 2,
+                "group": null,
+                "xlim": [
+                    1.5,
+                    2.0
+                ],
+                "ylim": [
+                    -0.2,
+                    -0.1
+                ],
+                "zlim": [
+                    -0.1,
+                    -0.1
+                ],
+                "qpos": [
+                    0.707,
+                    0,
+                    0,
+                    0.707
+                ],
+                "rotate_deg": 0,
+                "rotate_rand": false,
+                "relative_plane": "conveyor",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "basket",
+                "default_pos": [
+                    -0.4298472523768213,
+                    -0.024859852116000003,
+                    0.8744000000000001
+                ],
+                "default_ori": [
+                    0.707,
+                    0.0,
+                    0.0,
+                    0.707
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "mass": 0.1,
+                    "type": "rigid"
+                },
+                "visual": {}
+            }
+        ],
+        "car": [
+            {
+                "category": "car",
+                "category_idx": 10,
+                "group": null,
+                "xlim": [
+                    0.0,
+                    0.8
+                ],
+                "ylim": [
+                    -0.2,
+                    -0.05
+                ],
+                "zlim": null,
+                "qpos": [
+                    1,
+                    0,
+                    0,
+                    0
+                ],
+                "rotate_deg": 35,
+                "rotate_rand": true,
+                "relative_plane": "conveyor/conveyor/0",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "target",
+                "default_pos": [
+                    -1.4688303178208286,
+                    0.0725583099435405,
+                    0.7804918339231541
+                ],
+                "default_ori": [
+                    0.9774816155691041,
+                    -0.0018006234574147585,
+                    -0.006832661288778828,
+                    0.2109022610577985
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "mass": 0.45,
+                    "type": "rigid"
+                },
+                "visual": {}
+            }
+        ],
+        "correction_tape": [
+            {
+                "category": "correction_tape",
+                "category_idx": 0,
+                "group": null,
+                "xlim": [
+                    0.0,
+                    0.8
+                ],
+                "ylim": [
+                    -0.2,
+                    -0.05
+                ],
+                "zlim": null,
+                "qpos": [
+                    1,
+                    0,
+                    0,
+                    0
+                ],
+                "rotate_deg": 35,
+                "rotate_rand": true,
+                "relative_plane": "conveyor/conveyor/0",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "object1",
+                "default_pos": [
+                    -1.5945155512114562,
+                    -0.007804686798998317,
+                    0.7801998805211795
+                ],
+                "default_ori": [
+                    0.9999517838657045,
+                    -9.999409645589861e-05,
+                    -1.081930671828258e-06,
+                    0.009819365753723592
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "mass": 0.12,
+                    "type": "rigid"
+                },
+                "visual": {}
+            }
+        ],
+        "yogurt": [
+            {
+                "category": "yogurt",
+                "category_idx": 1,
+                "group": null,
+                "xlim": [
+                    0.0,
+                    0.8
+                ],
+                "ylim": [
+                    -0.2,
+                    -0.05
+                ],
+                "zlim": null,
+                "qpos": [
+                    1,
+                    0,
+                    0,
+                    0
+                ],
+                "rotate_deg": 35,
+                "rotate_rand": true,
+                "relative_plane": "conveyor/conveyor/0",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "object2",
+                "default_pos": [
+                    -0.9249383052894916,
+                    0.1204791447652413,
+                    0.8005040538446145
+                ],
+                "default_ori": [
+                    0.9991455857227969,
+                    -0.004536089126870558,
+                    0.0005610063650962004,
+                    0.041075633871438706
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "mass": 0.12,
+                    "type": "rigid"
+                },
+                "visual": {}
+            }
+        ],
+        "remote": [
+            {
+                "category": "remote",
+                "category_idx": 1,
+                "group": null,
+                "xlim": [
+                    0.0,
+                    0.8
+                ],
+                "ylim": [
+                    -0.2,
+                    -0.05
+                ],
+                "zlim": null,
+                "qpos": [
+                    1,
+                    0,
+                    0,
+                    0
+                ],
+                "rotate_deg": 35,
+                "rotate_rand": true,
+                "relative_plane": "conveyor/conveyor/0",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "object3",
+                "default_pos": [
+                    -1.3524094968072458,
+                    -0.006376021228739731,
+                    0.7778000147893256
+                ],
+                "default_ori": [
+                    0.6833547671269883,
+                    -0.6833804270621869,
+                    0.18163470733267603,
+                    -0.18173136010412738
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "mass": 0.06,
+                    "type": "rigid"
+                },
+                "visual": {}
+            }
+        ]
+    },
+    "Dynamic": {
+        "conveyor": [
+            {
+                "category": "conveyor",
+                "category_idx": 1,
+                "group": null,
+                "xlim": [
+                    -2.08,
+                    -2.08
+                ],
+                "ylim": [
+                    0.175,
+                    0.175
+                ],
+                "zlim": [
+                    0.0,
+                    0.0
+                ],
+                "qpos": [
+                    0,
+                    0,
+                    0,
+                    1
+                ],
+                "rotate_deg": 0,
+                "rotate_rand": true,
+                "relative_plane": "Ground",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "conveyor",
+                "default_pos": [
+                    -2.08,
+                    0.175,
+                    0.05
+                ],
+                "default_ori": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "size": [
+                        3.6012,
+                        1.1764,
+                        0.924
+                    ],
+                    "mass": 0.5,
+                    "type": "dynamic"
+                },
+                "visual": {}
+            }
+        ]
+    },
+    "Geometry": {
+        "camera_stand": [
+            {
+                "category": "camera_stand",
+                "category_idx": 0,
+                "group": null,
+                "xlim": [
+                    0.0,
+                    0.0
+                ],
+                "ylim": [
+                    -0.47,
+                    -0.47
+                ],
+                "zlim": [
+                    0.715,
+                    0.715
+                ],
+                "qpos": [
+                    0.707,
+                    -0.707,
+                    0.0,
+                    0.0
+                ],
+                "rotate_deg": 0,
+                "rotate_rand": false,
+                "relative_plane": "Ground",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "camera_stand",
+                "default_pos": [
+                    0.0,
+                    -0.47,
+                    0.765
+                ],
+                "default_ori": [
+                    0.707,
+                    -0.707,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "type": "geometry",
+                    "mass": 0.05
+                },
+                "visual": {}
+            }
+        ],
+        "photo": [
+            {
+                "category": "photo",
+                "category_idx": 3,
+                "group": null,
+                "xlim": [
+                    2.08,
+                    2.08
+                ],
+                "ylim": [
+                    -0.55,
+                    -0.55
+                ],
+                "zlim": [
+                    0.05,
+                    0.05
+                ],
+                "qpos": [
+                    0.92,
+                    -0.38,
+                    0.0,
+                    0.0
+                ],
+                "rotate_deg": 0,
+                "rotate_rand": false,
+                "relative_plane": "conveyor",
+                "place_tag": null,
+                "margin": 0.01,
+                "check_mode": "bbox",
+                "need_check_stable": true,
+                "label": "photo",
+                "default_pos": [
+                    0.0,
+                    -0.37500000000000006,
+                    1.0244
+                ],
+                "default_ori": [
+                    0.92,
+                    -0.38,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "physics": {
+                    "mass": 0.5,
+                    "type": "geometry"
+                },
+                "visual": {}
+            }
+        ]
+    },
+    "Room": {
+        "default": "Simple_Room",
+        "default_pos": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "default_rot": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            0.5,
+            0.5,
+            0.5
+        ]
+    },
+    "Ground": {
+        "geometry": "cube",
+        "thickness": 0.1,
+        "axis": "Z",
+        "default_pos": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "materials": {
+            "type": "mdl",
+            "default": "material_0564",
+            "random": false
+        },
+        "physics_material": {
+            "static_friction": 1.0,
+            "dynamic_friction": 1.0,
+            "restitution": 0.0,
+            "friction_combine_mode": "multiply",
+            "restitution_combine_mode": "multiply",
+            "compliant_contact_stiffness": 0.0,
+            "compliant_contact_damping": 0.0
+        }
+    },
+    "Background": {
+        "intensity": 1000,
+        "category_name": "brown_photostudio_02_4k.hdr"
+    }
+}
