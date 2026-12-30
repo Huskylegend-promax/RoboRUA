@@ -1,0 +1,271 @@
+window.background {
+    background: #f4f7fc;
+    color: #162b48;
+    font-family: "Inter", "Noto Sans CJK SC", sans-serif;
+}
+.topbar {
+    background: #ffffff;
+    min-height: 62px;
+    padding: 0 16px 0 24px;
+    border-bottom: 1px solid #dfe6f0;
+    box-shadow: none;
+    color: #172d4d;
+}
+.brand {
+    color: #112c54;
+    font-size: 21px;
+    font-weight: 800;
+    margin-left: 5px;
+}
+.app-title {
+    margin: 21px 0 21px 10px;
+    border-left: 1px solid #d8e1ef;
+    padding-left: 16px;
+    color: #5c708c;
+    font-size: 14px;
+    font-weight: 500;
+}
+.version {
+    background: #edf5ff;
+    color: #215fb6;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 7px;
+    margin-right: 10px;
+}
+.logs, .task, .robot, .launch, .expand {
+    background-image: none;
+    text-shadow: none;
+    box-shadow: none;
+    -gtk-icon-shadow: none;
+    outline-color: #4988ef;
+    outline-offset: -4px;
+}
+.logs {
+    background: transparent;
+    border: 1px solid #dce4ef;
+    border-radius: 8px;
+    padding: 0 11px;
+    margin: 14px 4px;
+    color: #455c7b;
+    font-size: 13px;
+    font-weight: 500;
+}
+.logs:hover { background: #f1f6ff; }
+.sidebar {
+    background: white;
+    border-right: 1px solid #dfe6f0;
+    padding: 21px 14px 14px;
+    min-width: 309px;
+}
+.heading {
+    color: #142b49;
+    font-size: 17px;
+    font-weight: 700;
+}
+.sidebar .heading { padding-left: 9px; }
+.sidebar .hint { padding-right: 10px; }
+.search {
+    background: #f7faff;
+    border: 1px solid #dce6f3;
+    border-radius: 9px;
+    box-shadow: none;
+    min-height: 34px;
+    padding: 0 11px;
+    margin: 0 4px;
+    color: #1c395e;
+    font-size: 13px;
+    caret-color: #1a63de;
+}
+.search:focus { background: #fff; border-color: #598ff2; }
+.search image { color: #7089ab; padding-right: 6px; }
+.search selection { background: #2369e2; color: white; }
+.category > title {
+    border-radius: 8px;
+    padding: 7px 10px;
+    color: #405d81;
+    outline-color: #6291e0;
+    outline-offset: -2px;
+}
+.category > title:hover { background: #f2f7ff; }
+.category > title > arrow { color: #6480a2; margin-right: 7px; }
+.category > title > arrow:checked { color: #2169dc; }
+.category-name { font-size: 14px; font-weight: 700; color: #344f74; }
+.category > title > arrow:checked + box .category-name { color: #175fcd; }
+.category > title > arrow:checked + box .category-count { color: #175fcd; background: #e5efff; }
+.category-count {
+    background: #eff4fb;
+    color: #55708f;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 28px;
+    min-height: 20px;
+}
+.category scrolledwindow, .category viewport { background: white; border: none; }
+.category scrolledwindow { margin: 3px 0; }
+.category scrollbar, .category scrollbar trough {
+    border: none;
+    background: transparent;
+}
+.category scrollbar slider { background-color: #b5c9e5; }
+.category scrollbar slider:hover { background-color: #769cce; }
+.category undershoot { background-image: none; }
+.main { padding: 21px 26px 22px; }
+.task, .robot {
+    background: white;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 7px 12px;
+    color: #1d3352;
+    transition: background 120ms, border-color 120ms;
+}
+.task:hover, .robot:hover { background: #f4f8fe; border-color: #ccddf5; }
+.task {
+    padding: 4px 8px;
+    margin-right: 6px;
+    border-radius: 10px;
+}
+.task .primary { font-size: 14px; }
+.primary {
+    font-weight: 600;
+    font-size: 15px;
+    color: #1c3251;
+}
+.secondary, .hint {
+    color: #677d98;
+    font-size: 12px;
+    font-weight: 400;
+}
+.badge {
+    background: #edf4ff;
+    min-width: 37px;
+    min-height: 37px;
+    border-radius: 10px;
+}
+.arrow { opacity: 0; }
+.task:checked {
+    background: #eaf3ff;
+    border-color: #c6deff;
+}
+.task:checked .badge { background: white; }
+.task:checked .arrow { opacity: 1; color: #2169e5; }
+.task:checked .primary, .robot:checked .primary { color: #145bd1; }
+.task:checked .secondary, .robot:checked .secondary { color: #4571af; }
+.robot {
+    border: 1px solid #dae3ef;
+    padding: 10px 17px 10px 12px;
+    box-shadow: 0 2px 4px rgba(27, 66, 114, 0.035);
+}
+.robot:checked {
+    border-color: #2675ee;
+    box-shadow: inset 0 0 0 1px #2675ee;
+    background: #eaf3ff;
+}
+.robot .primary { font-size: 17px; font-weight: 700; }
+.robot .secondary { font-size: 13px; }
+.product { min-width: 82px; min-height: 74px; }
+.radio-mark {
+    min-width: 16px;
+    min-height: 16px;
+    border: 1px solid #bccce0;
+    border-radius: 50%;
+    background: white;
+}
+.robot:checked .radio-mark {
+    border-color: #246bec;
+    background: white;
+    box-shadow: inset 0 0 0 4px #246bec;
+}
+.task:disabled, .robot:disabled { opacity: 0.60; }
+.task:disabled:checked, .robot:disabled:checked { opacity: 1; }
+.expand {
+    background: rgba(13, 30, 54, 0.62);
+    padding: 0;
+    min-width: 35px;
+    min-height: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.40);
+    border-radius: 9px;
+    margin: 13px;
+}
+.expand:hover { background: rgba(26, 89, 196, 0.92); }
+.footer {
+    background: #fff;
+    border-top: 1px solid #dfe6f0;
+    padding: 15px 26px;
+}
+.status { color: #263d5a; font-size: 14px; font-weight: 600; }
+.dot { min-width: 9px; min-height: 9px; background: #18b487; border-radius: 50%; }
+.dot#error { background: #df4444; }
+.status#error { color: #ba2e37; }
+.summary {
+    color: #627792;
+    font-size: 13px;
+    padding-left: 17px;
+    margin: 14px 5px;
+    border-left: 1px solid #d9e3f0;
+}
+.launch {
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(105deg, #317ef6, #125ae1);
+    min-width: 188px;
+    min-height: 48px;
+    padding: 0;
+    box-shadow: 0 3px 6px rgba(21, 90, 211, 0.14);
+    outline-color: #fff;
+}
+.action-title { color: #fff; font-size: 16px; font-weight: 700; }
+.launch:hover { background: #1459d6; }
+.launch:active { background: #124eba; }
+.launch#stop { background: #34537d; }
+.launch#stop:hover { background: #243f66; }
+.launch:disabled { opacity: 0.65; }
+spinner { color: #2069e5; }
+.remote {
+    background: #fafdff;
+    border-top: 1px solid #dfe6f0;
+    padding: 12px 26px;
+    min-height: 36px;
+}
+.remote-title { color: #155aca; font-size: 17px; font-weight: 700; }
+.remote switch { background: #c1cede; border: none; }
+.remote switch:checked { background: #216bec; }
+.remote switch slider { background: white; border-color: #c5d5ee; }
+.remote separator { background: #dce6f2; margin: 5px; }
+.remote-button, .link {
+    color: #1b3c67;
+    font-size: 13px;
+    background: #fff;
+    border: 1px solid #d1deef;
+    border-radius: 8px;
+    padding: 0 13px;
+    min-height: 34px;
+    text-shadow: none;
+    box-shadow: none;
+}
+.remote-button {
+    font-weight: 600;
+    color: #185cc6;
+    background: #edf5ff;
+    border-color: #cddffd;
+    min-width: 66px;
+}
+.remote-button:hover { background: #dcecff; }
+.link { font-family: "DejaVu Sans Mono", monospace; }
+.link selection { background: #226de9; color: white; }
+
+.seed-controls { margin: 3px 0; }
+.seed-controls .remote-button, .main .remote-button { padding: 0 10px; min-width: 54px; min-height: 32px; }
+.main .remote-button:disabled { color: #8398b4; background: #f2f6fc; border-color: #dfe7f3; }
+.field-title { color: #385376; font-size: 14px; font-weight: 500; }
+.experiment { background: white; border: 1px solid #d8e4f5; border-radius: 13px; padding: 18px 22px; }
+.experiment scrolledwindow, .experiment viewport { background: white; border: none; }
+.experiment .outcome { font-size: 16px; font-weight: 700; color: #183659; }
+.experiment .outcome#success { color: #078561; }
+.score-number { color: #1763d8; font-size: 25px; font-weight: 800; }
+.experiment progressbar trough { min-height: 6px; border: none; background: #e7effa; border-radius: 4px; }
+.experiment progressbar progress { min-height: 6px; border: none; background: #2675ee; border-radius: 4px; }
+.phase-text { color: #145fc7; font-size: 16px; font-weight: 700; }
+.instruction { padding: 9px 0; border-top: 1px solid #e4ebf6; color: #344f74; font-size: 14px; }

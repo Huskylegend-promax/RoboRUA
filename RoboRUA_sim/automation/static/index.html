@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>自动实验 · RoboRUA Sim</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+  <link rel="stylesheet" href="/precision.css">
+  <script defer src="/precision.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <strong class="brand" title="RoboRUA Sim · 自动实验">RoboRUA <span>Sim</span></strong>
+    <div class="queue">
+      <span id="round">等待批次</span>
+      <progress id="progress" aria-label="批次进度" value="0" max="1"></progress>
+    </div>
+    <span id="phase" class="tag">同步状态</span>
+    <div class="task-strip">
+      <h1 id="title">正在连接工作站</h1>
+      <button id="arm-readout" title="查看机器人位姿、夹爪和持物状态" hidden></button>
+    </div>
+    <div class="context">
+      <b id="model">机械臂待定</b><span id="mode">—</span><span id="budget-phase" hidden></span>
+    </div>
+    <span id="network" role="status">连接中</span>
+    <button id="motion" class="compact" title="查看完整机器人状态">等待数据</button>
+    <div class="controls">
+      <button id="open-report" class="primary" hidden>填写总结</button>
+      <button id="start" class="primary" disabled>开始实验</button>
+      <button id="recover" disabled>故障恢复</button>
+      <button id="end" class="danger" disabled>结束实验</button>
+    </div>
+  </header>
+  <main>
+    <div id="notice" role="alert" hidden>
+      <span id="message"></span>
+      <button id="ack" hidden>已核对结果</button>
+      <button id="dismiss" aria-label="关闭消息" hidden>关闭</button>
+    </div>
+    <div class="camera-head">
+      <dl class="budget-strip">
+        <div id="native-budget" hidden><dt>原生剩余</dt><dd id="native-remaining">—</dd></div>
+        <div id="budget" hidden><dt id="budget-label">本轮剩余</dt><dd id="remaining">—</dd></div>
+      </dl>
+      <button id="goal" title="查看完整任务指令"><b>目标</b><span id="instruction">等待本轮任务指令</span></button>
+      <div id="measurement" hidden>
+        <span id="point" role="status"></span>
+        <button class="compact" id="insert-pixel">插入像素</button>
+        <button class="compact" id="insert-xyz">插入 XYZ</button>
+        <button class="compact" id="insert-memory">记忆示例</button>
+        <button class="compact" id="dismiss-point" aria-label="关闭测量结果">×</button>
+      </div>
+      <span id="pixel">等待画面</span>
+      <div id="cameras" role="group" aria-label="选择相机"></div>
+      <button id="enlarge" class="compact" hidden>放大</button>
+      <button id="memory-count" class="compact" hidden>空间记忆 0</button>
+      <button id="toggle-markers" class="compact" data-markers hidden>隐藏标记</button>
+      <button id="restore-views" class="compact" hidden>恢复默认布局</button>
+      <div class="dock-actions">
+        <button id="expand-dock" class="compact" aria-controls="dock">展开工作台</button>
+        <button id="toggle-dock" class="compact" aria-controls="dock" aria-expanded="true">收起工作台</button>
+      </div>
+    </div>
+    <div id="workspace">
+      <section id="screen" aria-label="仿真观测">
+        <div id="views" hidden></div>
+        <div id="empty">
+          <span id="loader"></span>
+          <strong id="placeholder">正在同步实验状态</strong>
+          <span id="detail"></span>
+        </div>
+        <span id="stale" hidden>画面已停止更新</span>
+      </section>
+      <div id="resize-dock" role="separator" tabindex="0" aria-controls="dock" aria-orientation="horizontal"
+           aria-label="调整工作台高度" title="拖动调整工作台高度，双击恢复默认。也可使用方向键。"></div>
+      <div id="dock">
+        <section class="editor-panel" aria-label="SkyRUA 控制">
+          <div class="runbar">
+            <h2>Python</h2>
+            <div class="snippets">
+              <button data-snippet="state">state</button>
+              <button data-snippet="frame">frame</button>
+              <button data-snippet="to_world">to_world</button>
+              <button data-snippet="goto">试算 goto</button>
+              <select id="more" aria-label="插入其他接口"><option value="">更多接口</option></select>
+            </div>
+            <span id="hint" role="status">等待连接</span>
+            <button id="clear" class="compact">清空</button>
+            <button id="halt" class="danger compact" disabled>停止代码</button>
+            <button id="run" class="primary" title="⌘ / Ctrl + Enter" disabled>运行代码</button>
+          </div>
+          <div class="editor">
+            <pre id="lines" aria-hidden="true">1</pre>
+            <textarea id="code" aria-label="Python 代码编辑器" wrap="off" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" placeholder="print(robot.state())"></textarea>
+          </div>
+        </section>
+        <section class="console" aria-label="实验信息">
+          <div class="tabs" role="tablist" aria-label="实验工具">
+            <button role="tab" id="tab-code" aria-selected="true" aria-controls="pane-code">执行结果</button>
+            <button role="tab" id="tab-task" aria-selected="false" aria-controls="pane-task">任务指令</button>
+            <button role="tab" id="tab-memory" aria-selected="false" aria-controls="pane-memory" hidden>空间记忆</button>
+            <button role="tab" id="tab-skills" aria-selected="false" aria-controls="pane-skills">技能库</button>
+            <button role="tab" id="tab-help" aria-selected="false" aria-controls="pane-help">接口速查</button>
+            <button role="tab" id="tab-status" aria-selected="false" aria-controls="pane-status">实验状态</button>
+            <span id="cell-status" role="status">暂无提交</span>
+          </div>
+          <section role="tabpanel" id="pane-code" aria-labelledby="tab-code">
+            <div id="history" tabindex="0" aria-label="本轮执行记录">
+              <p id="cell-alert" role="alert" hidden></p>
+              <div id="feedback" hidden></div>
+              <div id="cells"></div>
+            </div>
+          </section>
+          <section id="pane-task" role="tabpanel" aria-labelledby="tab-task" hidden>
+            <div id="task-doc" class="document"></div>
+          </section>
+          <section id="pane-memory" role="tabpanel" aria-labelledby="tab-memory" hidden>
+            <div class="memory-head">
+              <span class="confirmed">已确认</span>
+              <span class="predicted">预测</span>
+              <span class="needs_review">待复核</span>
+              <button class="compact" data-markers>隐藏标记</button>
+            </div>
+            <div id="memory-list" class="document"></div>
+          </section>
+          <section id="pane-skills" role="tabpanel" aria-labelledby="tab-skills" hidden>
+            <div class="skill-search">
+              <input type="search" id="search" autocomplete="off" placeholder="搜索名称、用途或技能 ID" aria-label="搜索技能">
+              <span id="skill-count"></span>
+            </div>
+            <div id="skills" class="document"></div>
+          </section>
+          <section id="pane-help" role="tabpanel" aria-labelledby="tab-help" hidden>
+            <div id="apis" class="document"></div>
+          </section>
+          <section id="pane-status" role="tabpanel" aria-labelledby="tab-status" hidden>
+            <div class="document">
+              <p id="status" role="status">正在获取批次状态</p>
+              <p id="scores" hidden></p>
+              <dl class="metrics">
+                <div><dt id="time-label">本轮用时</dt><dd id="elapsed">—</dd></div>
+                <div><dt>仿真时间</dt><dd id="sim">—</dd></div>
+                <div><dt>物理步数</dt><dd id="steps">—</dd></div>
+                <div><dt id="vision-title">相机观测</dt><dd id="sync-time" hidden></dd></div>
+                <div><dt>示例相机</dt><dd id="camera-info">等待相机</dd></div>
+              </dl>
+              <div id="arms" aria-live="off"></div>
+              <p class="batch-summary"><span id="version">技能库 —</span><span id="counts"></span><span id="next"></span></p>
+            </div>
+          </section>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="finish">
+    <h2>结束本轮实验</h2>
+    <p id="end-task"></p>
+    <p>确认后停止接收动作并进入总结。实验结果由系统单独记录。</p>
+    <div class="dialog-actions">
+      <button id="cancel-end">取消</button>
+      <button id="give-up" class="danger">主动放弃</button>
+      <button id="finish-now" class="primary">确认结束</button>
+    </div>
+  </dialog>
+  <dialog id="report">
+    <form id="report-form">
+      <div class="subhead"><h2>实验总结</h2><span id="deadline"></span></div>
+      <div class="verdict">
+        <p id="verdict"></p>
+        <p id="report-scores" hidden></p>
+      </div>
+      <div class="report-grid">
+        <label>操作策略<textarea name="strategy" required maxlength="1500"></textarea></label>
+        <label>已完成的子任务<textarea name="completed" required maxlength="1500"></textarea></label>
+        <label>使用的技能<textarea name="skills" required maxlength="1500" placeholder="未调用时填写“无”"></textarea></label>
+        <label>成功或失败原因<textarea name="reason" required maxlength="1500"></textarea></label>
+        <label>可复用的动作<textarea name="reusable" required maxlength="1500"></textarea></label>
+        <label>下次改进<textarea name="improvement" required maxlength="1500"></textarea></label>
+      </div>
+      <div class="dialog-actions">
+        <label>Agent 自评
+          <select name="self_success" required>
+            <option value="">请选择</option>
+            <option value="true">确认完成</option>
+            <option value="false">未确认完成</option>
+          </select>
+        </label>
+        <button id="review" type="button">回看本轮</button>
+        <button id="submit-report" type="submit" class="primary">提交总结</button>
+      </div>
+      <p id="report-error" role="alert"></p>
+    </form>
+  </dialog>
+  <dialog id="preview">
+    <div class="subhead">
+      <h2 id="preview-title">画面</h2>
+      <button id="preview-markers" class="compact" data-markers hidden>隐藏标记</button>
+      <button id="close-preview">关闭</button>
+    </div>
+    <div id="preview-photo">
+      <img id="large" alt="放大画面" draggable="false">
+      <div id="large-marks" class="markers" aria-hidden="true"></div>
+    </div>
+    <div class="camera-foot" id="preview-info" hidden>
+      <span id="preview-point" role="status"></span><span id="preview-pixel"></span>
+    </div>
+    <p id="photo-error" role="alert" hidden>图片暂不可用，请核对当前实验和图像记录。</p>
+  </dialog>
+</body>
+</html>

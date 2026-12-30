@@ -1,0 +1,474 @@
+{
+  "isaac_sim": "6.3",
+  "asset_source": "RoboDojo Assets and AgileX official PiPER-X USD",
+  "robot_variants": {
+    "fr3": "Franka Research 3 with Franka Hand",
+    "piper_x": "AgileX PiPER-X with parallel gripper and D435 mount"
+  },
+  "categories": [
+    "Generalization",
+    "Memory",
+    "Precision",
+    "Long-Horizon",
+    "Open"
+  ],
+  "scenes": [
+    {
+      "id": "stack_bowls",
+      "title_zh": "叠放碗具",
+      "question": "nesting objects with varying rims",
+      "features": [
+        "three movable bowls"
+      ],
+      "category": "Generalization"
+    },
+    {
+      "id": "push_T",
+      "title_zh": "推移 T 形块",
+      "question": "planar pushing and angular alignment",
+      "features": [
+        "T-shaped block",
+        "matching target pad"
+      ],
+      "category": "Generalization"
+    },
+    {
+      "id": "pack_objects_into_box",
+      "title_zh": "物品装箱",
+      "question": "packing objects of different shapes",
+      "features": [
+        "toy car",
+        "electric toothbrush",
+        "hammer",
+        "shoe",
+        "open box"
+      ],
+      "category": "Generalization"
+    },
+    {
+      "id": "fold_clothes",
+      "title_zh": "折叠衣物",
+      "question": "real-time state estimation for non-rigid objects",
+      "features": [
+        "surface deformable garment",
+        "self collision",
+        "stretch/shear/bend material",
+        "GPU PhysX required"
+      ],
+      "category": "Generalization",
+      "hint_zh": "GPU PhysX 布料仿真"
+    },
+    {
+      "id": "hang_mugs",
+      "title_zh": "悬挂马克杯",
+      "question": "aligning mug handles with hooks",
+      "features": [
+        "three mugs",
+        "mug rack"
+      ],
+      "category": "Generalization"
+    },
+    {
+      "id": "sweep_blocks",
+      "title_zh": "清扫方块",
+      "question": "coordinating a broom and dustpan",
+      "features": [
+        "four blocks",
+        "broom",
+        "dustpan"
+      ],
+      "category": "Generalization"
+    },
+    {
+      "id": "pour_liquid_into_cup",
+      "title_zh": "倒液体入杯",
+      "question": "controlling a liquid stream",
+      "features": [
+        "bottle",
+        "goblet",
+        "PhysX particle fluid"
+      ],
+      "category": "Generalization",
+      "hint_zh": "GPU PhysX 流体仿真"
+    },
+    {
+      "id": "make_toast",
+      "title_zh": "烤面包",
+      "question": "manipulating slices and a spring lever",
+      "features": [
+        "four bread slices",
+        "bread rack",
+        "articulated toaster"
+      ],
+      "category": "Generalization"
+    },
+    {
+      "id": "arrange_largest_number",
+      "title_zh": "排列最大数",
+      "question": "ordering and orienting digits",
+      "features": [
+        "four movable digits",
+        "four placement pads"
+      ],
+      "category": "Generalization"
+    },
+    {
+      "id": "sort_nesting_dolls_by_size",
+      "title_zh": "套娃按大小排序",
+      "question": "estimating object size and order",
+      "features": [
+        "five nesting dolls of different sizes"
+      ],
+      "category": "Generalization"
+    },
+    {
+      "id": "store_laptop_and_headphones",
+      "title_zh": "收纳电脑和耳机",
+      "question": "handling hinged objects and stands",
+      "features": [
+        "hinged laptop",
+        "headphones",
+        "headphone stand",
+        "laptop stand",
+        "vertical rack"
+      ],
+      "category": "Generalization"
+    },
+    {
+      "id": "stack_blocks",
+      "title_zh": "堆叠积木",
+      "question": "stable placement of blocks",
+      "features": [
+        "three movable blocks"
+      ],
+      "category": "Generalization"
+    },
+    {
+      "id": "cover_blocks",
+      "title_zh": "用杯子盖住方块",
+      "question": "remembering hidden object positions",
+      "features": [
+        "three colored cubes",
+        "three cups"
+      ],
+      "category": "Memory"
+    },
+    {
+      "id": "match_and_pick_from_conveyor",
+      "title_zh": "传送带记忆抓取",
+      "question": "matching a previously seen moving object",
+      "features": [
+        "moving conveyor surface velocity",
+        "matching ice creams",
+        "three distractors"
+      ],
+      "category": "Memory"
+    },
+    {
+      "id": "swap_blocks",
+      "title_zh": "交换方块",
+      "question": "tracking identical objects through a swap",
+      "features": [
+        "two blocks",
+        "three target pads",
+        "spring button"
+      ],
+      "category": "Memory"
+    },
+    {
+      "id": "swap_T",
+      "title_zh": "交换 T 形块",
+      "question": "remembering position and orientation",
+      "features": [
+        "two T-shaped blocks",
+        "high-friction contacts"
+      ],
+      "category": "Memory"
+    },
+    {
+      "id": "press_by_number",
+      "title_zh": "按数字按键",
+      "question": "remembering counts across button presses",
+      "features": [
+        "two number cards",
+        "three spring buttons"
+      ],
+      "category": "Memory"
+    },
+    {
+      "id": "imitate_sorting_sequence",
+      "title_zh": "模仿分拣顺序",
+      "question": "long-term embodied memory",
+      "features": [
+        "five target/aim object pairs",
+        "two baskets",
+        "support FR3 arm",
+        "contact reports"
+      ],
+      "category": "Memory",
+      "hint_zh": "另含一台 FR3 示范臂"
+    },
+    {
+      "id": "fasten_screws",
+      "title_zh": "拧紧螺母",
+      "question": "contact-feedback autonomous assembly",
+      "features": [
+        "three factory nuts",
+        "three matching bolts",
+        "contact reports",
+        "high-resolution collision option"
+      ],
+      "category": "Precision"
+    },
+    {
+      "id": "plug_in_charger",
+      "title_zh": "插入充电器",
+      "question": "aligning pins with a socket",
+      "features": [
+        "charger",
+        "power strip"
+      ],
+      "category": "Precision"
+    },
+    {
+      "id": "insert_tubes",
+      "title_zh": "插放试管",
+      "question": "aligning cylinders with narrow holes",
+      "features": [
+        "three test tubes",
+        "tube rack"
+      ],
+      "category": "Precision"
+    },
+    {
+      "id": "pour_balls_into_vase",
+      "title_zh": "将小球倒入花瓶",
+      "question": "controlling a stream of small objects",
+      "features": [
+        "cup",
+        "seven balls",
+        "vase"
+      ],
+      "category": "Precision"
+    },
+    {
+      "id": "play_Xylophone",
+      "title_zh": "敲击木琴",
+      "question": "accurate tool strikes",
+      "features": [
+        "xylophone",
+        "mallet",
+        "mallet stand"
+      ],
+      "category": "Precision"
+    },
+    {
+      "id": "deposit_coin",
+      "title_zh": "投放硬币",
+      "question": "aligning a thin disk with a slot",
+      "features": [
+        "coin",
+        "coin stand",
+        "piggy bank"
+      ],
+      "category": "Precision"
+    },
+    {
+      "id": "insert_key",
+      "title_zh": "插入钥匙",
+      "question": "semantic planning and compliant low-level control",
+      "features": [
+        "key",
+        "key slot",
+        "contact-enabled mesh colliders"
+      ],
+      "category": "Precision"
+    },
+    {
+      "id": "build_tower",
+      "title_zh": "搭建积木塔",
+      "question": "balancing beams across multiple supports",
+      "features": [
+        "eight structural blocks"
+      ],
+      "category": "Precision"
+    },
+    {
+      "id": "fill_pen_holder",
+      "title_zh": "将笔放入笔筒",
+      "question": "repeated grasping of slender objects",
+      "features": [
+        "two pens",
+        "two markers",
+        "pen holder"
+      ],
+      "category": "Long-Horizon"
+    },
+    {
+      "id": "classify_objects",
+      "title_zh": "物品分类",
+      "question": "sorting repeated objects into separate containers",
+      "features": [
+        "six objects in three categories",
+        "three baskets"
+      ],
+      "category": "Long-Horizon"
+    },
+    {
+      "id": "put_bottles_into_dustbin",
+      "title_zh": "将瓶子放入垃圾桶",
+      "question": "transferring objects beyond the tabletop",
+      "features": [
+        "four bottles",
+        "shortened table",
+        "floor-standing bin"
+      ],
+      "category": "Long-Horizon"
+    },
+    {
+      "id": "play_tic_tac_toe",
+      "title_zh": "井字棋对弈",
+      "question": "maintaining a board state",
+      "features": [
+        "nine pieces",
+        "game board",
+        "opposing FR3 arm"
+      ],
+      "category": "Long-Horizon",
+      "hint_zh": "另含一台 FR3 对手臂"
+    },
+    {
+      "id": "fill_egg_holder",
+      "title_zh": "装满蛋盒",
+      "question": "packing objects into articulated containers",
+      "features": [
+        "four eggs",
+        "egg basket",
+        "hinged egg carton"
+      ],
+      "category": "Long-Horizon"
+    },
+    {
+      "id": "organize_table",
+      "title_zh": "整理桌面",
+      "question": "long-horizon verification and failure recovery",
+      "features": [
+        "mouse, alarm, keyboard, garage",
+        "drawer, monitor, mat and frame",
+        "contact-enabled movable objects"
+      ],
+      "category": "Long-Horizon"
+    },
+    {
+      "id": "make_kong",
+      "title_zh": "麻将开杠",
+      "question": "matching and grouping mahjong tiles",
+      "features": [
+        "22 tiles",
+        "opposing FR3 arm"
+      ],
+      "category": "Long-Horizon",
+      "hint_zh": "另含一台 FR3 对手臂"
+    },
+    {
+      "id": "play_stacking_toy",
+      "title_zh": "几何套柱玩具",
+      "question": "matching cutouts to pegs",
+      "features": [
+        "ten shaped pieces",
+        "stacking base"
+      ],
+      "category": "Long-Horizon",
+      "hint_zh": "GPU PhysX 精细孔位碰撞"
+    },
+    {
+      "id": "align_blocks",
+      "title_zh": "对齐方块",
+      "question": "using a straight edge to align objects",
+      "features": [
+        "set square",
+        "three movable cubes"
+      ],
+      "category": "Open"
+    },
+    {
+      "id": "general_pickup",
+      "title_zh": "杂物中抓取",
+      "question": "recognizing a target in clutter",
+      "features": [
+        "owl target",
+        "ten movable distractors"
+      ],
+      "category": "Open"
+    },
+    {
+      "id": "solve_equation",
+      "title_zh": "补全算式",
+      "question": "grounding arithmetic in physical symbols",
+      "features": [
+        "digit pieces",
+        "operator pieces",
+        "five placement pads"
+      ],
+      "category": "Open"
+    },
+    {
+      "id": "stack_blocks_by_language",
+      "title_zh": "按指令堆叠方块",
+      "question": "grounding a spoken stacking order",
+      "features": [
+        "three colored blocks"
+      ],
+      "category": "Open"
+    },
+    {
+      "id": "classify_objects_by_language",
+      "title_zh": "按指令分类物品",
+      "question": "grounding sorting rules in objects",
+      "features": [
+        "cars",
+        "chocolate bars",
+        "peppers",
+        "three baskets"
+      ],
+      "category": "Open"
+    },
+    {
+      "id": "pick_from_conveyor_by_image",
+      "title_zh": "传送带看图抓取",
+      "question": "cloud inference latency and dynamic grasping",
+      "features": [
+        "moving conveyor surface velocity",
+        "four conveyor objects",
+        "photo target board",
+        "basket"
+      ],
+      "category": "Open"
+    },
+    {
+      "id": "store_tools_in_toolbox",
+      "title_zh": "工具装箱",
+      "question": "arranging tools in fitted compartments",
+      "features": [
+        "hammer",
+        "pliers",
+        "tape measure",
+        "wrench",
+        "toolbox"
+      ],
+      "category": "Open"
+    },
+    {
+      "id": "pour_by_language",
+      "title_zh": "按指令倒液体",
+      "question": "selecting source and destination vessels",
+      "features": [
+        "three bottles",
+        "three bowls",
+        "PhysX particle fluid"
+      ],
+      "category": "Open",
+      "hint_zh": "GPU PhysX 流体仿真"
+    }
+  ]
+}

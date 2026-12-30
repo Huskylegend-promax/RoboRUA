@@ -1,0 +1,93 @@
+{
+  "format_version": 1,
+  "id": "fr3_tabletop_relocate",
+  "version": 1,
+  "name": "FR3 桌面小件移位",
+  "description": "已知抓点和空落区时，俯抓小件并以相同朝向高位横移、低位松爪、上撤复观。",
+  "robots": [
+    "fr3"
+  ],
+  "tasks": [
+    "sweep_blocks",
+    "play_stacking_toy",
+    "sort_nesting_dolls_by_size",
+    "organize_table",
+    "classify_objects",
+    "pack_objects_into_box"
+  ],
+  "parameters": {
+    "pick": {
+      "type": "point",
+      "min": [
+        0.1,
+        -0.65,
+        0.014
+      ],
+      "max": [
+        0.72,
+        0.55,
+        0.065
+      ],
+      "description": "视觉测得的 TCP 夹持中心，世界 XYZ，米。根据指尖着力高度修正表面点。"
+    },
+    "place": {
+      "type": "point",
+      "min": [
+        0.1,
+        -0.65,
+        0.014
+      ],
+      "max": [
+        0.72,
+        0.55,
+        0.075
+      ],
+      "description": "释放时的 TCP 世界 XYZ，米。按支撑面和夹持高度计算，留出 2–4 mm 释放间隙。"
+    },
+    "yaw": {
+      "type": "number",
+      "min": -10,
+      "max": 190,
+      "description": "俯视闭指轴方向，度。0 沿世界 X，90 沿 Y。"
+    }
+  },
+  "dependencies": [],
+  "preconditions": [
+    "仅用于 FR3 空爪、无遮挡的静止刚体。实测开度至少 70 mm，确认 holding 为假。",
+    "用相机标定与同一帧的深度确定目标。排除夹爪、底座和邻件干涉，核对指尖下方余量及上方通道。",
+    "落区为稳定、宽敞的平面，物体居中，移动过程中无需调整姿态。确认横移全程底部净空。"
+  ],
+  "limits": [
+    "预期夹距 12–66 mm。抓点和释放点须处在同一工作平面附近，二者高度差建议不超过 15 mm。",
+    "技能连续执行，夹宽异常会中止。需要人工复核或易滑的大件优先使用分段试提。排除挂杆、投掷、套柱与接触插入。"
+  ],
+  "effects": [
+    "从抓点升高 100 mm，移至释放点上方 90 mm，直降、张开至至少 76 mm，竖直上撤 80 mm 后再取腕部帧。"
+  ],
+  "perception": [
+    "external",
+    "wrist"
+  ],
+  "recovery": [
+    "检查返回的 stage、completed、reason 和当前 robot.state()。执行中止时先看全局与腕部，必要时复核相关记忆。",
+    "空抓时在确认可安全张爪后原路上撤至无遮挡处，重新测量。若仍持物，保持夹持并核实退路，避免直接回零或重放。",
+    "释放后位置偏离时，确认物体已停稳和夹爪已空，再按新观测重新规划。"
+  ],
+  "start_width_mm": {
+    "arm": [
+      70,
+      82
+    ]
+  },
+  "requires": {},
+  "failure_modes": [
+    "闭爪宽度不能单独证明持物。升起后要检查 holding、夹宽变化以及目标是否随动。",
+    "碰撞、掉落或宽度突变须停止并重新观测。录得的轨迹中，超过 3 mm 的变化归入风险组。"
+  ],
+  "outputs": [
+    "state.arms.arm",
+    "observations",
+    "stage",
+    "completed"
+  ]
+}

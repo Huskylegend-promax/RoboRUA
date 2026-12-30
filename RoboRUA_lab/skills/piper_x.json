@@ -1,0 +1,87 @@
+{
+  "format": 1,
+  "model": "piper_x",
+  "version": "20261227-105657-455427-piper_x",
+  "policy": {
+    "speed": 0.27,
+    "near_speed": 0.12,
+    "view_m": 0.085,
+    "grasp_m": 0.012,
+    "wrist": true,
+    "retries": 1,
+    "inspect_fallback": true,
+    "held_width_m": 0.03998,
+    "grip_tolerance_m": 0.002071537017822268,
+    "wrist_correction_m": [
+      -0.00016643106937408447,
+      -1.7687678336986146e-06
+    ]
+  },
+  "skills": {
+    "pick": {
+      "ops": [
+        "survey",
+        "approach",
+        "refine",
+        "descend",
+        "close",
+        "check_grip",
+        "lift",
+        "check_lift"
+      ],
+      "batches": [
+        [
+          "descend",
+          "close"
+        ]
+      ],
+      "support": 6,
+      "tasks": [
+        "lift_cube",
+        "pick_and_place",
+        "stack_cube"
+      ],
+      "sources": [
+        "cover_blocks",
+        "stack_blocks",
+        "stack_blocks_random",
+        "swap_blocks"
+      ]
+    },
+    "place": {
+      "ops": [
+        "transport",
+        "lower",
+        "check_grip",
+        "open",
+        "retreat",
+        "check_place"
+      ],
+      "batches": [
+        [
+          "transport",
+          "lower"
+        ],
+        [
+          "open",
+          "retreat"
+        ]
+      ],
+      "support": 4,
+      "tasks": [
+        "pick_and_place",
+        "stack_cube"
+      ],
+      "sources": [
+        "cover_blocks",
+        "stack_blocks",
+        "stack_blocks_random",
+        "swap_blocks"
+      ]
+    }
+  },
+  "public": [
+    "pick",
+    "carry"
+  ]
+}

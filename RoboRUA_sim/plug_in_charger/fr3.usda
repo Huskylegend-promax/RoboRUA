@@ -1,0 +1,47 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    endTimeCode = 3600000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    subLayers = [
+        @./environment.usda@
+    ]
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def "Robots"
+    {
+        def Xform "FR3" (
+            prepend references = @./assets/fr3.usdc@
+        )
+        {
+            quatf xformOp:orient:layout = (0.7071068, 0, 0, 0.7071068)
+            double3 xformOp:translate:layout = (0, -0.46, 0.765)
+            uniform token[] xformOpOrder = ["xformOp:translate:layout", "xformOp:orient:layout"]
+
+            over "root_joint"
+            {
+                point3f physics:localPos0 = (0, -0.46, 0.765)
+                quatf physics:localRot0 = (0.70710677, 0, 0, 0.70710677)
+            }
+        }
+    }
+
+    over "Cameras"
+    {
+        def Camera "Head"
+        {
+            float2 clippingRange = (0.005, 30)
+            float focalLength = 12.5
+            float horizontalAperture = 20.955
+            float verticalAperture = 15.716
+            matrix4d xformOp:transform = ( (0.6742693640213323, 0.7384854939281258, -2.7755575615628914e-17, 0), (-0.44278416488378985, 0.4042811940243299, 0.8003117514359182, -0), (0.5910186190556376, -0.5396256956594951, 0.599584106288328, 0), (0.6899999999999997, -0.6799999999999999, 1.5499999999999998, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+}
+

@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "id": "fr3_lift_tcp",
+  "version": 1,
+  "name": "FR3 小幅抬升",
+  "description": "观察后沿世界 Z 轴将空夹爪上移 1 至 3 厘米。",
+  "robots": ["fr3"],
+  "tasks": ["general_pickup"],
+  "parameters": {
+    "delta": {
+      "type": "vector3",
+      "min": [0.0, 0.0, 0.01],
+      "max": [0.0, 0.0, 0.03],
+      "description": "相对当前 TCP 的世界 XYZ 位移，单位为米"
+    }
+  },
+  "dependencies": [],
+  "requires": {},
+  "preconditions": ["空夹爪，末端上方路径无阻，相机可用。"],
+  "start_width_mm": {},
+  "limits": ["只允许沿世界 Z 轴正向直线上移。"],
+  "effects": ["TCP 上移指定距离。"],
+  "perception": ["external"],
+  "failure_modes": ["外部相机不可用", "规划被拒绝或运动受阻"],
+  "recovery": ["重新观察并读取当前 TCP，检查上方空间和剩余位移后再规划。"],
+  "outputs": ["ok", "check", "completed", "stage", "reason", "retryable", "recovery", "state", "observations", "deferred"]
+}

@@ -1,0 +1,74 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    endTimeCode = 3600000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    subLayers = [
+        @./environment.usda@
+    ]
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    over "Robots"
+    {
+        def Xform "Left" (
+            prepend references = @./assets/piper_x.usdc@
+        )
+        {
+            quatf xformOp:orient:layout = (0.7071068, 0, 0, 0.7071068)
+            double3 xformOp:translate:layout = (-0.3, -0.45, 0.765)
+            uniform token[] xformOpOrder = ["xformOp:translate:layout", "xformOp:orient:layout"]
+
+            over "root_joint"
+            {
+                point3f physics:localPos0 = (-0.3, -0.45, 0.765)
+                quatf physics:localRot0 = (0.70710677, 0, 0, 0.70710677)
+            }
+        }
+
+        def Xform "Right" (
+            prepend references = @./assets/piper_x.usdc@
+        )
+        {
+            quatf xformOp:orient:layout = (0.7071068, 0, 0, 0.7071068)
+            double3 xformOp:translate:layout = (0.3, -0.45, 0.765)
+            uniform token[] xformOpOrder = ["xformOp:translate:layout", "xformOp:orient:layout"]
+
+            over "root_joint"
+            {
+                point3f physics:localPos0 = (0.3, -0.45, 0.765)
+                quatf physics:localRot0 = (0.70710677, 0, 0, 0.70710677)
+            }
+        }
+    }
+
+    def "Geometry"
+    {
+        def Xform "camera_stand" (
+            prepend references = @./assets/camera_stand.usdc@
+        )
+        {
+            quatf xformOp:orient:layout = (0.70710677, -0.70710677, 0, 0)
+            double3 xformOp:translate:layout = (0, -0.47, 0.765)
+            uniform token[] xformOpOrder = ["xformOp:translate:layout", "xformOp:orient:layout"]
+        }
+    }
+
+    over "Cameras"
+    {
+        def Camera "Head"
+        {
+            float2 clippingRange = (0.005, 30)
+            float focalLength = 10
+            float horizontalAperture = 22.212
+            float verticalAperture = 14.266
+            matrix4d xformOp:transform = ( (1, 0, -0, 0), (0, 0.8660254037844388, 0.5000000000000001, 0), (0, -0.5000000000000001, 0.8660254037844388, 0), (0, -0.41000000000000003, 1.308, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+}
+

@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "model": "fr3",
+  "version": "20261227-104101-349327-fr3",
+  "policy": {
+    "speed": 0.253,
+    "near_speed": 0.12,
+    "view_m": 0.12,
+    "grasp_m": 0.02,
+    "wrist": true,
+    "retries": 1,
+    "held_width_m": 0.040025,
+    "grip_tolerance_m": 0.0020003242492675887
+  },
+  "skills": {
+    "pick": {
+      "ops": [
+        "survey",
+        "approach",
+        "refine",
+        "descend",
+        "close",
+        "check_grip",
+        "lift",
+        "check_lift"
+      ],
+      "batches": [
+        [
+          "descend",
+          "close"
+        ]
+      ],
+      "support": 6,
+      "tasks": [
+        "lift_cube",
+        "pick_and_place",
+        "stack_cube"
+      ],
+      "sources": [
+        "cover_blocks",
+        "stack_blocks",
+        "stack_blocks_random",
+        "swap_blocks"
+      ]
+    },
+    "place": {
+      "ops": [
+        "transport",
+        "lower",
+        "check_grip",
+        "open",
+        "retreat",
+        "check_place"
+      ],
+      "batches": [
+        [
+          "transport",
+          "lower"
+        ],
+        [
+          "open",
+          "retreat"
+        ]
+      ],
+      "support": 4,
+      "tasks": [
+        "pick_and_place",
+        "stack_cube"
+      ],
+      "sources": [
+        "cover_blocks",
+        "stack_blocks",
+        "stack_blocks_random",
+        "swap_blocks"
+      ]
+    }
+  },
+  "public": [
+    "pick",
+    "carry"
+  ]
+}

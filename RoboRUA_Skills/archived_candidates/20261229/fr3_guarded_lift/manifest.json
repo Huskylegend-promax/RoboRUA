@@ -1,0 +1,97 @@
+{
+  "format_version": 1,
+  "id": "fr3_guarded_lift",
+  "version": 1,
+  "name": "FR3 顶抓与试提",
+  "description": "对已测得抓点的静止刚体，从上方接近、直降并按实测夹宽筛除空抓，竖直试提后等待持物确认。",
+  "robots": [
+    "fr3"
+  ],
+  "tasks": [
+    "arrange_largest_number",
+    "classify_objects",
+    "fill_pen_holder",
+    "hang_mugs",
+    "make_kong",
+    "organize_table",
+    "pack_objects_into_box",
+    "play_stacking_toy",
+    "put_bottles_into_dustbin",
+    "sort_nesting_dolls_by_size",
+    "store_laptop_and_headphones",
+    "sweep_blocks"
+  ],
+  "parameters": {
+    "pick": {
+      "type": "point",
+      "min": [
+        0.1,
+        -0.65,
+        0.014
+      ],
+      "max": [
+        0.72,
+        0.55,
+        0.2
+      ],
+      "description": "视觉测得的 TCP 夹持中心，世界 XYZ，米。根据指尖着力高度修正表面点。"
+    },
+    "yaw": {
+      "type": "number",
+      "min": -10,
+      "max": 190,
+      "description": "俯视闭指轴方向，度。0 沿世界 X，90 沿 Y。"
+    },
+    "rise": {
+      "type": "vector3",
+      "min": [
+        0,
+        0,
+        0.06
+      ],
+      "max": [
+        0,
+        0,
+        0.16
+      ],
+      "description": "试提偏移 [0,0,dz]，米。根据上方净空选取。"
+    }
+  },
+  "dependencies": [],
+  "preconditions": [
+    "仅用于 FR3 空爪、无遮挡的静止刚体。实测开度至少 70 mm，确认 holding 为假。",
+    "用相机标定与同一帧的深度确定目标。排除夹爪、底座和邻件干涉，核对指尖下方余量及上方通道。"
+  ],
+  "limits": [
+    "预期夹紧宽度 12–75 mm，俯仰 90°。仅限上方进出，斜抓、柔性物和动态目标另行规划。",
+    "调用方负责目标身份与几何定位。进入技能后取帧检查有效性，不能在途中改抓点。"
+  ],
+  "effects": [
+    "夹宽在范围内后向上试提，停留于抓点上方指定高度，携带同一轮腕部观测统计。"
+  ],
+  "perception": [
+    "external",
+    "wrist"
+  ],
+  "recovery": [
+    "检查返回的 stage、completed、reason 和当前 robot.state()。执行中止时先看全局与腕部，必要时复核相关记忆。",
+    "空抓时在确认可安全张爪后原路上撤至无遮挡处，重新测量。若仍持物，保持夹持并核实退路，避免直接回零或重放。"
+  ],
+  "start_width_mm": {
+    "arm": [
+      70,
+      82
+    ]
+  },
+  "requires": {},
+  "failure_modes": [
+    "闭爪宽度不能单独证明持物。升起后要检查 holding、夹宽变化以及目标是否随动。",
+    "碰撞、掉落或宽度突变须停止并重新观测。录得的轨迹中，超过 3 mm 的变化归入风险组。"
+  ],
+  "outputs": [
+    "state.arms.arm",
+    "observations",
+    "completed",
+    "stage"
+  ]
+}

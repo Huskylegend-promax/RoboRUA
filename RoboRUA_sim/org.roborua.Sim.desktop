@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=RoboRUA Sim
+GenericName=Isaac Sim Launcher
+GenericName[zh_CN]=仿真启动器
+Comment=Launch a RoboRUA scene with Franka FR3 or AgileX PiPER-X
+Comment[zh_CN]=选择仿真任务与机械臂，在 Isaac Sim 中打开场景
+Exec=/usr/bin/python3 /home/robo/hsq/RoboRUA_sim/launcher/launcher.py
+Icon=/home/robo/hsq/RoboRUA_sim/launcher/images/roborua.png
+Path=/home/robo/hsq/RoboRUA_sim
+Terminal=false
+StartupNotify=true
+StartupWMClass=roborua-sim
+Categories=Science;Robotics;
+Keywords=Isaac;RoboDojo;Franka;PiPER;Simulation;
+Keywords[zh_CN]=仿真;机械臂;机器人;桌面整理;抓取;

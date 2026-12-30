@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "operation": "Create fr3_sense_down_down_a4a060748e, Create piper_x_transfer_27eae95906",
+  "skills": [
+    {
+      "id": "fr3_sense_down_down_a4a060748e",
+      "name": "外部观察 → 下探 → 收拢夹爪 → 下探 → 腕部观察",
+      "version": 1,
+      "description": "从 2 次操作归纳的外部观察 → 下探 → 收拢夹爪 → 下探 → 腕部观察。arm 下探，TCP 位移 59.0–66.0 mm，夹爪宽度变化 -36.0 至 -29.6 mm",
+      "robots": [
+        "fr3"
+      ],
+      "path": "skills/fr3_sense_down_down_a4a060748e"
+    },
+    {
+      "id": "piper_x_transfer_27eae95906",
+      "name": "外部观察 → 下探 → 收拢夹爪 → 下探 → 腕部观察",
+      "version": 1,
+      "description": "fr3 迁移至 piper_x 的外部观察 → 下探 → 收拢夹爪 → 下探 → 腕部观察。left 相对移动 59.0–66.0 mm，夹爪宽度变化 -45.0 至 -37.0 mm",
+      "robots": [
+        "piper_x"
+      ],
+      "path": "skills/piper_x_transfer_27eae95906"
+    }
+  ]
+}

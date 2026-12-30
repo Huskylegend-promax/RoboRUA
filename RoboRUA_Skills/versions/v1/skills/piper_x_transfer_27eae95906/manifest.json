@@ -1,0 +1,101 @@
+{
+  "format_version": 1,
+  "id": "piper_x_transfer_27eae95906",
+  "version": 1,
+  "name": "外部观察 → 下探 → 收拢夹爪 → 下探 → 腕部观察",
+  "description": "fr3 迁移至 piper_x 的外部观察 → 下探 → 收拢夹爪 → 下探 → 腕部观察。left 相对移动 59.0–66.0 mm，夹爪宽度变化 -45.0 至 -37.0 mm",
+  "robots": [
+    "piper_x"
+  ],
+  "tasks": [
+    "fasten_screws",
+    "insert_key"
+  ],
+  "parameters": {
+    "delta_2": {
+      "type": "vector3",
+      "min": [
+        0.0,
+        0.0,
+        -0.043
+      ],
+      "max": [
+        0.0,
+        0.0,
+        -0.039
+      ],
+      "description": "left 相对当前 TCP 位移 XYZ（米）"
+    },
+    "opening_3": {
+      "type": "number",
+      "min": 0.55,
+      "max": 0.63,
+      "description": "left 夹爪开度比例"
+    },
+    "delta_4": {
+      "type": "vector3",
+      "min": [
+        0.0,
+        0.0,
+        -0.023
+      ],
+      "max": [
+        0.0,
+        0.0,
+        -0.02
+      ],
+      "description": "left 相对当前 TCP 位移 XYZ（米）"
+    }
+  },
+  "dependencies": [],
+  "preconditions": [
+    "piper_x 使用 left，夹爪空闲，路径可达",
+    "left 初始开度 93.7–100.0 mm"
+  ],
+  "limits": [
+    "输入范围来自演示，仅适用于相同参考系与可达区域。",
+    "发生碰撞或路径受阻后需要重新规划。"
+  ],
+  "effects": [
+    "left 相对移动 59.0–66.0 mm，夹爪宽度变化 -45.0 至 -37.0 mm"
+  ],
+  "perception": [
+    "head",
+    "left_wrist"
+  ],
+  "recovery": [
+    "停止后读取 robot.state()，对照已完成阶段，重新观察并从第一个未完成动作继续。",
+    "目标遮挡或相机深度无效时调整视角，重新测量目标。"
+  ],
+  "start_width_mm": {
+    "left": [
+      93.74999,
+      100.0
+    ]
+  },
+  "requires": {},
+  "transfer_from": "fr3_sense_down_down_a4a060748e",
+  "failure_modes": [
+    "输入或初态超出经验范围",
+    "运动规划或末态检查失败",
+    "RGB-D 缺失或目标匹配有歧义"
+  ],
+  "outputs": [
+    "ok",
+    "completed",
+    "stage",
+    "state",
+    "observations",
+    "reason",
+    "retryable",
+    "recovery"
+  ],
+  "objects": [
+    "无特定对象约束"
+  ],
+  "operations": [
+    "sense",
+    "goto",
+    "gripper"
+  ]
+}

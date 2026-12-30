@@ -1,0 +1,942 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    endTimeCode = 3600000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def PhysicsScene "PhysicsScene" (
+        prepend apiSchemas = ["PhysxSceneAPI", "NewtonSceneAPI"]
+    )
+    {
+        uniform int newton:timeStepsPerSecond = 250
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+        uniform token physxScene:broadphaseType = "MBP"
+        bool physxScene:enableGPUDynamics = 0
+        uint physxScene:timeStepsPerSecond = 250
+    }
+
+    def Xform "Room" (
+        prepend references = @./assets/room.usd@
+    )
+    {
+        quatf xformOp:orient:layout = (1, 0, 0, 0)
+        float3 xformOp:scale:layout = (0.5, 0.5, 0.5)
+        double3 xformOp:translate:layout = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate:layout", "xformOp:orient:layout", "xformOp:scale:layout"]
+
+        over "simple_room"
+        {
+            over "Towel_Room01_floor_bottom_218"
+            {
+                over "Towel_Room01_floor_bottom" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_floor_rim_back001_222"
+            {
+                over "Towel_Room01_floor_rim_back001" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_floor_rim_back_220"
+            {
+                over "Towel_Room01_floor_rim_back" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_floor_rim_corner001_226"
+            {
+                over "Towel_Room01_floor_rim_corner001" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_floor_rim_corner002_228"
+            {
+                over "Towel_Room01_floor_rim_corner002" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_floor_rim_corner003_230"
+            {
+                over "Towel_Room01_floor_rim_corner003" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_floor_rim_corner004_232"
+            {
+                over "Towel_Room01_floor_rim_corner004" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_floor_rim_corner005_234"
+            {
+                over "Towel_Room01_floor_rim_corner005" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_floor_rim_corner006_236"
+            {
+                over "Towel_Room01_floor_rim_corner006" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_floor_rim_corner007_238"
+            {
+                over "Towel_Room01_floor_rim_corner007" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_floor_rim_corner_224"
+            {
+                over "Towel_Room01_floor_rim_corner" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_floor_rim_front_center001_242"
+            {
+                over "Towel_Room01_floor_rim_front_center001" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_floor_rim_front_center_240"
+            {
+                over "Towel_Room01_floor_rim_front_center" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_floor_rim_front_center_side001_246"
+            {
+                over "Towel_Room01_floor_rim_front_center_side001" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_floor_rim_front_center_side002_248"
+            {
+                over "Towel_Room01_floor_rim_front_center_side002" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_floor_rim_front_center_side003_250"
+            {
+                over "Towel_Room01_floor_rim_front_center_side003" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_floor_rim_front_center_side_244"
+            {
+                over "Towel_Room01_floor_rim_front_center_side" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_floor_rim_side001_254"
+            {
+                over "Towel_Room01_floor_rim_side001" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_floor_rim_side002_256"
+            {
+                over "Towel_Room01_floor_rim_side002" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_floor_rim_side003_258"
+            {
+                over "Towel_Room01_floor_rim_side003" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_floor_rim_side_252"
+            {
+                over "Towel_Room01_floor_rim_side" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_florr_edge001_264"
+            {
+                over "Towel_Room01_florr_edge001" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_florr_edge_262"
+            {
+                over "Towel_Room01_florr_edge" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_lamp_266"
+            {
+                over "Towel_Room01_lamp" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_lamp_frame_268"
+            {
+                over "Towel_Room01_lamp_frame" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_wall_back001_274"
+            {
+                over "Towel_Room01_wall_back001" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_wall_back_272"
+            {
+                over "Towel_Room01_wall_back" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_wall_corner001_278"
+            {
+                over "Towel_Room01_wall_corner001" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_wall_corner002_280"
+            {
+                over "Towel_Room01_wall_corner002" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_wall_corner003_282"
+            {
+                over "Towel_Room01_wall_corner003" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_wall_corner_276"
+            {
+                over "Towel_Room01_wall_corner" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_wall_side001_286"
+            {
+                over "Towel_Room01_wall_side001" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_wall_side_284"
+            {
+                over "Towel_Room01_wall_side" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_window1_290"
+            {
+                over "Towel_Room01_window1" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_window_288"
+            {
+                over "Towel_Room01_window" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_window_frame_bottom001_292"
+            {
+                over "Towel_Room01_window_frame_bottom001" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_window_frame_bottom002_294"
+            {
+                over "Towel_Room01_window_frame_bottom002" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_window_frame_corner002_296"
+            {
+                over "Towel_Room01_window_frame_corner002" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_window_frame_corner004_298"
+            {
+                over "Towel_Room01_window_frame_corner004" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_window_frame_corner005_300"
+            {
+                over "Towel_Room01_window_frame_corner005" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_window_frame_corner006_302"
+            {
+                over "Towel_Room01_window_frame_corner006" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_window_frame_side001_304"
+            {
+                over "Towel_Room01_window_frame_side001" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_window_frame_side002_306"
+            {
+                over "Towel_Room01_window_frame_side002" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_wood_wall_008_322"
+            {
+                over "Towel_Room01_wood_wall_008" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_wood_wall_009_324"
+            {
+                over "Towel_Room01_wood_wall_009" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_wood_wall_308"
+            {
+                over "Towel_Room01_wood_wall_1" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_wood_wall_310"
+            {
+                over "Towel_Room01_wood_wall_2" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_wood_wall_312"
+            {
+                over "Towel_Room01_wood_wall_3" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_wood_wall_314"
+            {
+                over "Towel_Room01_wood_wall_4" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_wood_wall_316"
+            {
+                over "Towel_Room01_wood_wall_5" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_wood_wall_318"
+            {
+                over "Towel_Room01_wood_wall_6" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+
+            over "Towel_Room01_wood_wall_320"
+            {
+                over "Towel_Room01_wood_wall_7" (
+                    delete apiSchemas = ["PhysicsCollisionAPI"]
+                )
+                {
+                }
+            }
+        }
+    }
+
+    def "Bounds"
+    {
+        def Cube "Wall0" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+        )
+        {
+            float physxCollision:contactOffset = 0.001
+            float physxCollision:restOffset = 0
+            color3f[] primvars:displayColor = [(0.13, 0.15, 0.17)]
+            double size = 1
+            token visibility = "invisible"
+            quatf xformOp:orient:layout = (1, 0, 0, 0)
+            float3 xformOp:scale:layout = (4.4, 0.06, 2.1)
+            double3 xformOp:translate:layout = (0, -1.66, 1.05)
+            uniform token[] xformOpOrder = ["xformOp:translate:layout", "xformOp:orient:layout", "xformOp:scale:layout"]
+        }
+
+        def Cube "Wall1" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+        )
+        {
+            float physxCollision:contactOffset = 0.001
+            float physxCollision:restOffset = 0
+            color3f[] primvars:displayColor = [(0.13, 0.15, 0.17)]
+            double size = 1
+            token visibility = "invisible"
+            quatf xformOp:orient:layout = (1, 0, 0, 0)
+            float3 xformOp:scale:layout = (4.4, 0.06, 2.1)
+            double3 xformOp:translate:layout = (0, 2.4, 1.05)
+            uniform token[] xformOpOrder = ["xformOp:translate:layout", "xformOp:orient:layout", "xformOp:scale:layout"]
+        }
+
+        def Cube "Wall2" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+        )
+        {
+            float physxCollision:contactOffset = 0.001
+            float physxCollision:restOffset = 0
+            color3f[] primvars:displayColor = [(0.13, 0.15, 0.17)]
+            double size = 1
+            token visibility = "invisible"
+            quatf xformOp:orient:layout = (1, 0, 0, 0)
+            float3 xformOp:scale:layout = (0.06, 4.1, 2.1)
+            double3 xformOp:translate:layout = (-2.2, 0.37, 1.05)
+            uniform token[] xformOpOrder = ["xformOp:translate:layout", "xformOp:orient:layout", "xformOp:scale:layout"]
+        }
+
+        def Cube "Wall3" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+        )
+        {
+            float physxCollision:contactOffset = 0.001
+            float physxCollision:restOffset = 0
+            color3f[] primvars:displayColor = [(0.13, 0.15, 0.17)]
+            double size = 1
+            token visibility = "invisible"
+            quatf xformOp:orient:layout = (1, 0, 0, 0)
+            float3 xformOp:scale:layout = (0.06, 4.1, 2.1)
+            double3 xformOp:translate:layout = (2.2, 0.37, 1.05)
+            uniform token[] xformOpOrder = ["xformOp:translate:layout", "xformOp:orient:layout", "xformOp:scale:layout"]
+        }
+    }
+
+    def DomeLight "Sky"
+    {
+        float inputs:intensity = 1000
+        asset inputs:texture:file = @./assets/studio.hdr@
+    }
+
+    def Mesh "Ground" (
+        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI"]
+    )
+    {
+        float3[] extent = [(-2.2, -2.4, -0.05), (2.2, 2.4, 0.05)]
+        int[] faceVertexCounts = [4, 4, 4, 4, 4, 4]
+        int[] faceVertexIndices = [0, 3, 2, 1, 4, 5, 6, 7, 0, 1, 5, 4, 1, 2, 6, 5, 2, 3, 7, 6, 3, 0, 4, 7]
+        rel material:binding = </World/Looks/Ground>
+        rel material:binding:physics = </World/Looks/Friction100> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+        uniform token physics:approximation = "boundingCube"
+        float physxCollision:contactOffset = 0.001
+        float physxCollision:restOffset = 0
+        point3f[] points = [(-2.2, -2.4, -0.05), (2.2, -2.4, -0.05), (2.2, 2.4, -0.05), (-2.2, 2.4, -0.05), (-2.2, -2.4, 0.05), (2.2, -2.4, 0.05), (2.2, 2.4, 0.05), (-2.2, 2.4, 0.05)]
+        texCoord2f[] primvars:st = [(0, 0), (4, 0), (4, 4), (0, 4), (0, 0), (4, 0), (4, 4), (0, 4), (0, 0), (4, 0), (4, 0.022727273), (0, 0.022727273), (0, 0), (4, 0), (4, 0.020833334), (0, 0.020833334), (0, 0), (4, 0), (4, 0.022727273), (0, 0.022727273), (0, 0), (4, 0), (4, 0.020833334), (0, 0.020833334)] (
+            interpolation = "faceVarying"
+        )
+        uniform token subdivisionScheme = "none"
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def "Looks"
+    {
+        def Material "Ground"
+        {
+            token outputs:surface.connect = </World/Looks/Ground/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </World/Looks/Ground/Color.outputs:rgb>
+                float inputs:roughness = 0.63
+                token outputs:surface
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./assets/floor.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </World/Looks/Ground/Coordinates.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                color3f outputs:rgb
+            }
+
+            def Shader "Coordinates"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+        }
+
+        def Material "Friction100" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 1
+            float physics:restitution = 0
+            float physics:staticFriction = 1
+        }
+
+        def Material "Friction90" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.9
+            float physics:restitution = 0
+            float physics:staticFriction = 0.9
+        }
+
+        def Material "Friction50" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.5
+            float physics:restitution = 0
+            float physics:staticFriction = 0.5
+        }
+    }
+
+    def "Dynamic"
+    {
+        def Xform "conveyor" (
+            prepend references = @./assets/conveyor_00000.usdz@
+        )
+        {
+            quatf xformOp:orient:layout = (0, 0, 0, 1)
+            double3 xformOp:translate:layout = (-2.08, 0.175, 0.05)
+            uniform token[] xformOpOrder = ["xformOp:translate:layout", "xformOp:orient:layout"]
+
+            over "ConveyorTrack"
+            {
+                over "ConveyorBeltGraph" (
+                    active = false
+                )
+                {
+                }
+
+                over "SM_ConveyorBelt_A09_02" (
+                    prepend apiSchemas = ["PhysxCollisionAPI"]
+                )
+                {
+                    uniform token physics:approximation = "none"
+                    float physxCollision:contactOffset = 0.001
+                    float physxCollision:restOffset = 0
+                }
+
+                over "Belt" (
+                    delete apiSchemas = ["PhysicsCollisionAPI", "PhysicsMeshCollisionAPI"]
+                    prepend apiSchemas = ["PhysxSurfaceVelocityAPI"]
+                )
+                {
+                    vector3f physxSurfaceVelocity:surfaceVelocity = (0.1, 0, 0)
+                    bool physxSurfaceVelocity:surfaceVelocityEnabled = 1
+                    bool physxSurfaceVelocity:surfaceVelocityLocalSpace = 0
+                    double3 xformOp:translate = (-1.965605, 0, 0.71019)
+
+                    def Cube "Surface" (
+                        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI", "MaterialBindingAPI"]
+                    )
+                    {
+                        rel material:binding:physics = </World/Looks/Friction90> (
+                            bindMaterialAs = "strongerThanDescendants"
+                        )
+                        float physxCollision:contactOffset = 0.001
+                        float physxCollision:restOffset = 0
+                        color3f[] primvars:displayColor = [(0.13, 0.15, 0.17)]
+                        double size = 1
+                        token visibility = "invisible"
+                        quatf xformOp:orient:layout = (1, 0, 0, 0)
+                        float3 xformOp:scale:layout = (3.92, 0.9, 0.01562)
+                        double3 xformOp:translate:layout = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate:layout", "xformOp:orient:layout", "xformOp:scale:layout"]
+                    }
+                }
+            }
+
+            over "Cube" (
+                active = false
+            )
+            {
+            }
+        }
+    }
+
+    def "Mounts"
+    {
+        def Cube "Rail" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+        )
+        {
+            float physxCollision:contactOffset = 0.001
+            float physxCollision:restOffset = 0
+            color3f[] primvars:displayColor = [(0.13, 0.15, 0.17)]
+            double size = 1
+            quatf xformOp:orient:layout = (1, 0, 0, 0)
+            float3 xformOp:scale:layout = (1.34, 0.27, 0.05)
+            double3 xformOp:translate:layout = (0, -0.505, 0.74)
+            uniform token[] xformOpOrder = ["xformOp:translate:layout", "xformOp:orient:layout", "xformOp:scale:layout"]
+        }
+
+        def Cube "L" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+        )
+        {
+            float physxCollision:contactOffset = 0.001
+            float physxCollision:restOffset = 0
+            color3f[] primvars:displayColor = [(0.13, 0.15, 0.17)]
+            double size = 1
+            quatf xformOp:orient:layout = (1, 0, 0, 0)
+            float3 xformOp:scale:layout = (0.055, 0.055, 0.665)
+            double3 xformOp:translate:layout = (-0.61, -0.51, 0.3825)
+            uniform token[] xformOpOrder = ["xformOp:translate:layout", "xformOp:orient:layout", "xformOp:scale:layout"]
+        }
+
+        def Cube "R" (
+            prepend apiSchemas = ["PhysicsCollisionAPI", "PhysxCollisionAPI"]
+        )
+        {
+            float physxCollision:contactOffset = 0.001
+            float physxCollision:restOffset = 0
+            color3f[] primvars:displayColor = [(0.13, 0.15, 0.17)]
+            double size = 1
+            quatf xformOp:orient:layout = (1, 0, 0, 0)
+            float3 xformOp:scale:layout = (0.055, 0.055, 0.665)
+            double3 xformOp:translate:layout = (0.61, -0.51, 0.3825)
+            uniform token[] xformOpOrder = ["xformOp:translate:layout", "xformOp:orient:layout", "xformOp:scale:layout"]
+        }
+    }
+
+    def "Rigid"
+    {
+        def Xform "target1" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxContactReportAPI", "MaterialBindingAPI"]
+            prepend references = @./assets/ice_cream_00000.usdz@
+        )
+        {
+            rel material:binding:physics = </World/Looks/Friction50> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            bool physics:kinematicEnabled = 0
+            float physics:mass = 0.25
+            bool physics:rigidBodyEnabled = 1
+            float physxContactReport:threshold = 0
+            quatf xformOp:orient:layout = (0.96012723, 0, 0, -0.2795634)
+            double3 xformOp:translate:layout = (-1.6148999237060546, -0.10402387116828588, 0.818300000745058)
+            uniform token[] xformOpOrder = ["xformOp:translate:layout", "xformOp:orient:layout"]
+
+            over "collision"
+            {
+                over "model" (
+                    prepend apiSchemas = ["PhysxCollisionAPI"]
+                )
+                {
+                    float physxCollision:contactOffset = 0.001
+                    float physxCollision:restOffset = 0
+                }
+            }
+        }
+
+        def Xform "target0" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxContactReportAPI", "MaterialBindingAPI"]
+            prepend references = @./assets/ice_cream_00000.usdz@
+        )
+        {
+            rel material:binding:physics = </World/Looks/Friction50> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            bool physics:kinematicEnabled = 0
+            float physics:mass = 0.25
+            bool physics:rigidBodyEnabled = 1
+            float physxContactReport:threshold = 0
+            quatf xformOp:orient:layout = (0.9769971, 0, 0, 0.21325287)
+            double3 xformOp:translate:layout = (0.24510007629394526, 0.041999997019767754, 0.818300000745058)
+            uniform token[] xformOpOrder = ["xformOp:translate:layout", "xformOp:orient:layout"]
+
+            over "collision"
+            {
+                over "model" (
+                    prepend apiSchemas = ["PhysxCollisionAPI"]
+                )
+                {
+                    float physxCollision:contactOffset = 0.001
+                    float physxCollision:restOffset = 0
+                }
+            }
+        }
+
+        def Xform "other0" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxContactReportAPI", "MaterialBindingAPI"]
+            prepend references = @./assets/game_machine_00000.usdz@
+        )
+        {
+            rel material:binding:physics = </World/Looks/Friction50> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            bool physics:kinematicEnabled = 0
+            float physics:mass = 0.05
+            bool physics:rigidBodyEnabled = 1
+            float physxContactReport:threshold = 0
+            quatf xformOp:orient:layout = (0.67567706, -0.67567706, -0.20847186, 0.20847186)
+            double3 xformOp:translate:layout = (-1.7762999237060546, -0.03855231816041538, 0.779500000745058)
+            uniform token[] xformOpOrder = ["xformOp:translate:layout", "xformOp:orient:layout"]
+
+            over "collision"
+            {
+                over "model" (
+                    prepend apiSchemas = ["PhysxCollisionAPI"]
+                )
+                {
+                    float physxCollision:contactOffset = 0.001
+                    float physxCollision:restOffset = 0
+                }
+            }
+        }
+
+        def Xform "other1" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxContactReportAPI", "MaterialBindingAPI"]
+            prepend references = @./assets/garage_00016.usdz@
+        )
+        {
+            rel material:binding:physics = </World/Looks/Friction50> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            bool physics:kinematicEnabled = 0
+            float physics:mass = 0.35
+            bool physics:rigidBodyEnabled = 1
+            float physxContactReport:threshold = 0
+            quatf xformOp:orient:layout = (0.97285557, 0, 0, 0.23141311)
+            double3 xformOp:translate:layout = (-1.4350999237060547, -0.0503777072254582, 0.888200000745058)
+            uniform token[] xformOpOrder = ["xformOp:translate:layout", "xformOp:orient:layout"]
+
+            over "collision"
+            {
+                over "model" (
+                    prepend apiSchemas = ["PhysxCollisionAPI"]
+                )
+                {
+                    float physxCollision:contactOffset = 0.001
+                    float physxCollision:restOffset = 0
+                }
+            }
+        }
+
+        def Xform "other2" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysxContactReportAPI", "MaterialBindingAPI"]
+            prepend references = @./assets/camera_00002.usdz@
+        )
+        {
+            rel material:binding:physics = </World/Looks/Friction50> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            bool physics:kinematicEnabled = 0
+            float physics:mass = 0.5
+            bool physics:rigidBodyEnabled = 1
+            float physxContactReport:threshold = 0
+            quatf xformOp:orient:layout = (0.65208036, 0.7147498, -0.18588716, -0.1713765)
+            double3 xformOp:translate:layout = (-1.894500698410648, 0.017206735604718193, 0.8415500226891044)
+            uniform token[] xformOpOrder = ["xformOp:translate:layout", "xformOp:orient:layout"]
+
+            over "collision" (
+                prepend apiSchemas = ["PhysxCollisionAPI"]
+            )
+            {
+                float physxCollision:contactOffset = 0.001
+                float physxCollision:restOffset = 0
+            }
+        }
+    }
+
+    def "Cameras"
+    {
+        def Camera "Overview"
+        {
+            float2 clippingRange = (0.005, 30)
+            float focalLength = 15.85
+            float horizontalAperture = 20.955
+            float verticalAperture = 11.787
+            matrix4d xformOp:transform = ( (-0.7964463163497345, 0.6047092401914649, -2.775557561562892e-17, 0), (-0.22372256399071405, -0.29465898671947705, 0.9290448298692976, 0), (0.5618019931740716, 0.7399343324731676, 0.3699671662365838, -0), (0.8499999999999999, 1.52, 1.82, 0.9999999999999999) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "Infeed"
+        {
+            float2 clippingRange = (0.005, 30)
+            float focalLength = 12
+            float horizontalAperture = 20.955
+            float verticalAperture = 15.716
+            matrix4d xformOp:transform = ( (0.9994323735785594, -0.03368873169365909, 0, 0), (0.02170182032354242, 0.6438206695984293, 0.764868600736411, 0), (-0.0257674530711134, -0.7644344411097025, 0.6441863267778393, 0), (-1.15, -0.7899999999999999, 1.52, 1.0000000000000002) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+
+        def Camera "Top"
+        {
+            float2 clippingRange = (0.005, 30)
+            float focalLength = 15.5
+            float horizontalAperture = 20.955
+            float verticalAperture = 15.716
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 0.9999999966950888, 0.00008130081273944044, 0), (0, -0.00008130081273944044, 0.9999999966950888, 0), (0, -0.0801, 1.9949999999999999, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+        }
+    }
+}
+

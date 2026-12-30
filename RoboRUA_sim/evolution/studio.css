@@ -1,0 +1,187 @@
+.studio-nav {
+    background: #fff;
+    border-bottom: 1px solid #d9e4f3;
+    padding: 0 25px;
+}
+.studio-tabs button {
+    color: #4e6688;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    padding: 9px 17px 7px;
+    min-width: 76px;
+    min-height: 23px;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: none;
+    text-shadow: none;
+}
+.studio-tabs button:hover { background: #f1f6ff; }
+.studio-tabs button:checked {
+    background: #f6faff;
+    color: #145fd7;
+    border-bottom-color: #2873ed;
+}
+.studio-version {
+    color: #215fb6;
+    font-size: 13px;
+    font-weight: 600;
+}
+.studio-page {
+    padding: 18px 22px 22px;
+    background: #f4f7fc;
+    color: #1a395f;
+    font-size: 13px;
+}
+.studio-page .studio-panel {
+    background: #fff;
+    border: 1px solid #dae5f3;
+    border-radius: 12px;
+    padding: 15px;
+}
+.studio-heading { color: #112e56; font-size: 18px; font-weight: 700; }
+.studio-title { color: #183a66; font-size: 15px; font-weight: 700; }
+.studio-muted { color: #5b7290; font-size: 12px; }
+.studio-verdict, .auto-page .auto-budget {
+    background: #f0f6ff;
+    color: #1c58a8;
+    border-radius: 7px;
+    padding: 6px 9px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.auto-page .auto-stage {
+    background: #ecf4ff;
+    color: #2163b9;
+    border-radius: 5px;
+    padding: 3px 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.auto-page .auto-stage#extended { color: #066b79; background: #e1f5f8; }
+.studio-page .studio-button, .studio-page .studio-primary, .studio-page .studio-danger,
+.studio-dropdown, .studio-page entry {
+    color: #234772;
+    background: #fff;
+    border: 1px solid #ceddf0;
+    border-radius: 8px;
+    min-height: 33px;
+    padding: 0 10px;
+    box-shadow: none;
+    text-shadow: none;
+    font-size: 13px;
+}
+.studio-page .studio-button { font-weight: 600; color: #1e5ebe; background: #f4f8fe; }
+.studio-page .studio-button:hover,
+.studio-dropdown:hover, .studio-dropdown:checked { background: #e7f0ff; }
+.studio-dropdown:checked { border-color: #498df9; color: #145fd7; }
+.studio-options { background: #fff; color: #234772; padding: 5px; }
+.studio-options treeview { background: #fff; color: #234772; font-size: 13px; }
+.studio-options treeview:hover { background: #f1f6ff; }
+.studio-options treeview:selected { background: #e5efff; color: #145fd7; }
+.studio-page .studio-primary {
+    color: white;
+    font-weight: bold;
+    background: #206be7;
+    border-color: #206be7;
+}
+.studio-page .studio-primary:hover { background: #135bcf; }
+.studio-page .studio-danger { color: #af3846; border-color: #eed0d5; }
+.studio-page .studio-danger:hover { background: #fff3f3; }
+.studio-page .studio-danger:disabled,
+.studio-page .studio-button:disabled, .studio-page .studio-primary:disabled,
+.studio-dropdown:disabled {
+    color: #8296af;
+    border-color: #dee7f3;
+    background: #f0f5fc;
+}
+.studio-page entry:focus { border-color: #498df9; }
+.studio-page scrolledwindow, .studio-page viewport, .studio-page treeview,
+.studio-page textview, .studio-page textview text {
+    background: #fff;
+    border: none;
+    color: #29496e;
+}
+.studio-page scrolledwindow { border-top: 1px solid #e6edf7; }
+.studio-page treeview { -GtkTreeView-vertical-separator: 3; }
+.studio-page treeview:hover { background: #f5f9ff; }
+.studio-page treeview:selected { background: #e7f1ff; color: #175bbd; }
+.studio-page check { border-color: #acbfdc; }
+.studio-page check:checked { background: #2169de; border-color: #2169de; color: white; }
+.studio-page notebook { background: white; border: none; }
+.studio-page notebook > header { background: white; border-bottom: 1px solid #dbe6f4; }
+.studio-page notebook > header > tabs > tab { color: #637b99; min-height: 35px; padding: 0 12px; }
+.studio-page notebook > header > tabs > tab:checked { color: #155fcf; box-shadow: inset 0 -2px #2774ef; }
+.studio-page notebook > stack { padding-top: 8px; }
+.studio-page .studio-frame { background: #f4f8fe; border-radius: 8px; padding: 7px; }
+.studio-page .studio-frame image { min-height: 126px; color: #a3b6d1; }
+.studio-page scale highlight { background: #216be8; }
+.studio-page scale trough { background: #deebfb; }
+.studio-page separator { background: #e1eaf5; }
+.studio-page .record-split > separator {
+    min-width: 14px;
+    border: none;
+    background: linear-gradient(#b8cae2, #b8cae2) center / 3px 44px no-repeat;
+}
+.studio-page .record-split > separator:hover {
+    background: linear-gradient(#498df9, #498df9) center / 3px 60px no-repeat;
+}
+.studio-page scrollbar slider { background-color: #bbcee8; }
+.studio-page scrollbar slider:hover { background-color: #7ea2d3; }
+.studio-page .studio-preview {
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+}
+.studio-page .studio-preview:hover { background: #e4efff; }
+
+.auto-page { padding: 15px 17px 17px; }
+.auto-page .studio-panel { padding: 12px; }
+.auto-page .auto-settings, .auto-page .auto-settings > viewport {
+    border: none;
+    background: transparent;
+}
+.auto-page .studio-button, .auto-page .studio-dropdown, .auto-page entry {
+    padding: 0 8px;
+    min-height: 30px;
+}
+.auto-page spinbutton {
+    border-radius: 8px;
+    background: white;
+    border: 1px solid #ceddf0;
+    box-shadow: none;
+}
+.auto-page spinbutton entry { padding: 0 5px; border: none; }
+.auto-page spinbutton button {
+    color: #225cad;
+    background: #f3f8ff;
+    border: none;
+    border-left: 1px solid #dce6f3;
+    min-width: 24px;
+    padding: 0 2px;
+}
+.auto-page .studio-primary { padding: 3px 22px; font-size: 14px; }
+.auto-page checkbutton { color: #274972; }
+.auto-page expander > title { padding: 5px 0; color: #225cad; font-weight: 600; }
+.auto-page treeview { font-size: 12px; }
+.auto-page treeview header button {
+    border: none;
+    border-bottom: 1px solid #d8e5f4;
+    padding: 6px 3px;
+    color: #496482;
+    background: #f5f9ff;
+    font-size: 12px;
+    font-weight: 600;
+    text-shadow: none;
+    box-shadow: none;
+}
+.auto-page progressbar trough, .auto-page progressbar progress {
+    min-height: 6px;
+    border: none;
+    border-radius: 4px;
+    background: #e7effa;
+}
+.auto-page progressbar progress { background: #2873ed; }
+.auto-page textview { font-size: 12px; }

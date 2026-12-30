@@ -1,0 +1,93 @@
+{
+  "format_version": 1,
+  "id": "fr3_guarded_lift",
+  "version": 2,
+  "name": "FR3 自适应行程顶抓试提",
+  "description": "按可见净空选择同一接近与试提高度，夹距合格才上提，停在抓点上方复观。",
+  "robots": [
+    "fr3"
+  ],
+  "tasks": [
+    "sweep_blocks",
+    "arrange_largest_number",
+    "sort_nesting_dolls_by_size",
+    "play_stacking_toy",
+    "classify_objects",
+    "organize_table",
+    "pack_objects_into_box",
+    "fill_pen_holder",
+    "hang_mugs",
+    "make_kong",
+    "put_bottles_into_dustbin",
+    "store_laptop_and_headphones"
+  ],
+  "parameters": {
+    "pick": {
+      "type": "point",
+      "min": [
+        -0.8,
+        -0.8,
+        0.014
+      ],
+      "max": [
+        0.8,
+        0.8,
+        0.2
+      ],
+      "description": "本轮实测的指尖夹持中心，世界 XYZ，米。"
+    },
+    "yaw": {
+      "type": "number",
+      "min": -10,
+      "max": 190,
+      "description": "俯视抓取时闭指轴方向，世界坐标系，度。"
+    },
+    "rise": {
+      "type": "vector3",
+      "min": [
+        0,
+        0,
+        0.045
+      ],
+      "max": [
+        0,
+        0,
+        0.16
+      ],
+      "description": "目标上方的垂直偏移 [0,0,dz]，米。先量通道余量。"
+    }
+  },
+  "dependencies": [],
+  "preconditions": [
+    "FR3 空爪，实测夹距 70–82 mm。确认目标静止、可见，接近通道及手指扫掠区无干涉。"
+  ],
+  "limits": [
+    "仅适用刚性小件俯抓，预期夹距 12–75 mm。以全局和腕部同帧标定分别反投影，目标对应不唯一或偏差超过 5 mm 时重测。",
+    "技能内取帧检查相机有效性。抓点由调用方提供，接近期间不重新识别。仅在周围空间足够时采用短行程。"
+  ],
+  "effects": [
+    "检查 holding、闭合至试提的夹距变化及物体随动，三者符合再继续搬运。"
+  ],
+  "perception": [
+    "external",
+    "wrist"
+  ],
+  "recovery": [
+    "按 completed 和实测 TCP 确定停止位置。空抓时确认可安全张爪再垂直退出，持物时先确认支撑与退路。",
+    "夹宽变化超过 3 mm、碰撞或 holding 异常时，复查双视角并更新相关记忆。"
+  ],
+  "start_width_mm": {
+    "arm": [
+      70,
+      82
+    ]
+  },
+  "requires": {},
+  "outputs": [
+    "state.arms.arm",
+    "observations",
+    "completed",
+    "stage",
+    "reason"
+  ]
+}

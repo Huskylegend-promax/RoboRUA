@@ -1,0 +1,88 @@
+{
+  "format_version": 1,
+  "id": "fr3_visual_slide",
+  "version": 1,
+  "name": "FR3 双视角平面滑移对准",
+  "description": "全局识别单个 T 形平件，悬停后用腕部修正中心，夹住细柄贴桌转向滑移，到位松爪并上撤。",
+  "robots": [
+    "fr3"
+  ],
+  "tasks": [
+    "push_T"
+  ],
+  "parameters": {
+    "grasp_offset": {
+      "type": "vector3",
+      "min": [
+        -0.014,
+        -0.014,
+        0.0005
+      ],
+      "max": [
+        0.014,
+        0.014,
+        0.003
+      ],
+      "description": "相对腕部顶面中心的世界系偏移，XY 沿柄轴 7–12 mm，Z 推荐 1.5 mm。"
+    },
+    "yaw": {
+      "type": "number",
+      "min": -180,
+      "max": 360,
+      "description": "初始闭指角，垂直于柄轴，度。"
+    },
+    "goal": {
+      "type": "point",
+      "min": [
+        -0.8,
+        -0.8,
+        0.015
+      ],
+      "max": [
+        0.8,
+        0.8,
+        0.018
+      ],
+      "description": "按可见轮廓推算的释放 TCP，米。与闭指时等高。"
+    },
+    "goal_yaw": {
+      "type": "number",
+      "min": -180,
+      "max": 360,
+      "description": "按有向轴角差推算的最终闭指角，度。"
+    }
+  },
+  "dependencies": [],
+  "preconditions": [
+    "FR3 空爪，实测夹距 70–82 mm。确认目标静止、可见，接近通道及手指扫掠区无干涉。"
+  ],
+  "limits": [
+    "仅适用于水平桌面、约 15 mm 高、60 × 80 mm 的刚性 T 形件，细柄宽约 20 mm。先核对轮廓、方向和落区。",
+    "全局与腕部均要求唯一顶面，腕部搜索限于粗测点 25 mm 内。大角度、障碍物或需中继的路径单独规划。"
+  ],
+  "effects": [
+    "腕部复测在执行阶段完成。检查已松爪、工件与目标的中心及有向轴重合，再按任务要求单独回零。"
+  ],
+  "perception": [
+    "external",
+    "wrist"
+  ],
+  "recovery": [
+    "外部或腕部匹配失败时停止，重看占用与边缘，勿复用失效目标。",
+    "若滑移中止，查 completed、夹距及实际姿态。保持桌面支撑，确认可以松爪后再撤回。"
+  ],
+  "start_width_mm": {
+    "arm": [
+      70,
+      82
+    ]
+  },
+  "requires": {},
+  "outputs": [
+    "state.arms.arm",
+    "observations",
+    "completed",
+    "stage",
+    "reason"
+  ]
+}

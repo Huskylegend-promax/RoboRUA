@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "operation": "Create fr3_sense_down_sense_73a1011caa",
+  "skills": [
+    {
+      "id": "fr3_sense_down_down_a4a060748e",
+      "name": "外部观察 → 下探 → 收拢夹爪 → 下探 → 腕部观察",
+      "version": 1,
+      "description": "从 2 次操作归纳的外部观察 → 下探 → 收拢夹爪 → 下探 → 腕部观察。arm 下探，TCP 位移 59.0–66.0 mm，夹爪宽度变化 -36.0 至 -29.6 mm",
+      "robots": [
+        "fr3"
+      ],
+      "path": "skills/fr3_sense_down_down_a4a060748e"
+    },
+    {
+      "id": "piper_x_transfer_27eae95906",
+      "name": "外部观察 → 下探 → 收拢夹爪 → 下探 → 腕部观察",
+      "version": 1,
+      "description": "fr3 迁移至 piper_x 的外部观察 → 下探 → 收拢夹爪 → 下探 → 腕部观察。left 相对移动 59.0–66.0 mm，夹爪宽度变化 -45.0 至 -37.0 mm",
+      "robots": [
+        "piper_x"
+      ],
+      "path": "skills/piper_x_transfer_27eae95906"
+    },
+    {
+      "id": "fr3_sense_down_sense_73a1011caa",
+      "name": "外部观察 → 下探 → 腕部观察 → 下探 → 腕部观察",
+      "version": 1,
+      "description": "外部相机定位，腕部相机在先验位置 25 mm 内复核并校正。各视角须有唯一匹配目标和有效 RGB-D。TCP 目标为视觉中心上方 105 mm。外部相机要求水平顶面，世界高度 53.0–57.0 mm，可见短边 81.2–110.0 mm、长边 83.9–113.7 mm，外轮廓须完整入镜。腕部相机要求水平顶面，世界高度 53.0–57.0 mm，可见短边 84.1–114.1 mm、长边 84.5–114.4 mm，至多一边被画面裁切。",
+      "robots": [
+        "fr3"
+      ],
+      "path": "skills/fr3_sense_down_sense_73a1011caa"
+    }
+  ]
+}

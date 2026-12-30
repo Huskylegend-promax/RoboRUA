@@ -1,0 +1,67 @@
+{
+  "format_version": 1,
+  "id": "piper_right_closeup",
+  "version": 1,
+  "name": "PiPER-X 右腕分段近观",
+  "description": "由头部 RGB-D 确认静态目标，右臂停到观察点上方 50 mm，获取腕部帧，再直降至观察点复观。",
+  "robots": [
+    "piper_x"
+  ],
+  "tasks": [
+    "general_pickup",
+    "hang_mugs"
+  ],
+  "parameters": {
+    "stop": {
+      "type": "point",
+      "min": [
+        0.16,
+        -0.65,
+        0.095
+      ],
+      "max": [
+        0.5,
+        -0.17,
+        0.205
+      ],
+      "description": "右臂安全近观 TCP 世界 XYZ，米。由头部点云顶高与所需净空得到，不能传入接触点。"
+    }
+  },
+  "dependencies": [],
+  "preconditions": [
+    "右爪空闲且开度至少 70 mm，左臂静止并远离右臂路径。",
+    "目标静止且位于右侧工作区。观察点在目标上方约 80–100 mm，检查接近线、相机与夹指的扫掠空间。"
+  ],
+  "limits": [
+    "末段保持俯仰 80°、偏航 −90°、滚转 180°。不改变夹爪开度。",
+    "头部定位由调用方完成，腕部仅检查标定与有效帧。多解和运动目标须重新分配观察点。"
+  ],
+  "effects": [
+    "保持左臂静止，右臂先到观察点上方 50 mm 再直降，返回头部及两次右腕 RGB-D 的有效性与采样尺度。"
+  ],
+  "perception": [
+    "head",
+    "right_wrist"
+  ],
+  "recovery": [
+    "不能到位时读取双臂 TCP 和 holding，重看头部及右腕。受阻后按实际位姿检查退路，禁止原路反复前推。",
+    "腕部遮挡或相关记忆转为 needs_review 时，重新观测可见边缘并更新记忆，目标无法确认时停止下探。"
+  ],
+  "start_width_mm": {
+    "right": [
+      70,
+      102
+    ]
+  },
+  "requires": {},
+  "failure_modes": [
+    "相似颜色可能对应多个部件。仅有一次跨视角持物实例，近观过程不执行夹取。"
+  ],
+  "outputs": [
+    "observations",
+    "state.arms.right",
+    "state.arms.left",
+    "completed",
+    "stage"
+  ]
+}
